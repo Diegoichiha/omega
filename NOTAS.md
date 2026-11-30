@@ -9,7 +9,18 @@ Preview local: `omega-home` en `.claude/launch.json` → http://localhost:5250
 - Copy en inglés (cliente en Ontario), basado en el cuestionario. CTA principal = **View Qualifications**; secundario = email para cotizar.
 - Pedido del cliente: sin videos ni imágenes en movimiento, sin carruseles automáticos → solo un fade suave al entrar y tabs por clic. Cada sección enlaza a su página interna.
 
+## Arquitectura SEO (Excel "V2 Rev - Site Architecture", Drive 1cqHW4v_…)
+- El Home apunta a "commercial cleaning services" (4,400/mes CA) y como apoyo a "janitorial services". Esas keywords están en title, meta, H1 y en el titular de Services.
+- Menú según la V2: Services · Industries Served · Service Areas · About · Contact. Careers y Privacy Policy van en el footer. "View Qualifications" sigue como CTA del header porque así lo pidió el cuestionario.
+- Industries Served (6): Condominiums, Apartment Buildings, Commercial & Office Buildings, Industrial Facilities & Warehouses, Medical Offices, Shopping Centres.
+- Service Areas: Toronto & GTA, Mississauga, Oakville, Hamilton, London.
+- Services (V1 + FAQ): Janitorial & Office Cleaning, Superintendent (con relevo), Building Maintenance, Commercial Carpet Cleaning, Window Cleaning & Power Washing, Turnover Cleaning. Se quitaron Disinfection y Floor Care, que venían del sitio viejo.
+- Del FAQ: entrenamiento WHMIS y en sitio, supervisores de área con portafolio y visitas, auditorías con fotos y puntajes, cronograma por puesto, verificación de antecedentes, cobertura por enfermedad y vacaciones.
+- Fotos nuevas (Unsplash, placeholder): sector-medical.jpg y sector-retail.jpg. sector-apartments.jpg reutiliza la fachada de apartamentos.
+
 ## Pendientes / por validar con el cliente
+- Relief superintendent: el FAQ dice "solo para clientes preferentes". En la web se puso "available for preferred clients"; confirmar si quieren mostrarlo.
+- Shopping Centres no tiene keyword en el Excel (N/A).
 - **Año de fundación**: el cuestionario dice 2014, el sitio actual dice "Since 1998". Se usó 2014.
 - **Testimonios**: los 3 del slider (Mike L. de RCM, Frank de FMS y Alice de Remco) salen del sitio actual, resumidos. Confirmar el permiso.
 

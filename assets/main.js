@@ -74,8 +74,8 @@
   if (reduce && bg.pause) { bg.autoplay = false; bg.pause(); }
 
   /* ---------- Scroll reveals (FormWise "Fade Up 1st / 2nd") ---------- */
-  const first = '.intro .eyebrow, .statement, .sec-head, .quals__lead > *, .careers__txt > *, .cta__txt > *, .cta__card, .trust p, .ftr__brand';
-  const groups = '.feats, .sec-cards, .quals__grid, .steps, .proof__in, .ftr__top';
+  const first = '.intro .eyebrow, .statement, .sec-head, .quals__lead > *, .areas__lead > *, .careers__txt > *, .cta__txt > *, .cta__card, .trust p, .ftr__brand';
+  const groups = '.feats, .sec-cards, .quals__grid, .areas__list, .steps, .proof__in, .ftr__top';
   const tag = (el, delay) => { if (!el.hasAttribute('data-fx')) el.setAttribute('data-fx', 'up'); el.style.setProperty('--d', `${delay}ms`); };
 
   // headers: own element, small stagger between siblings
