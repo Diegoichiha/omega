@@ -4,15 +4,31 @@
   root.classList.add('js');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const $ = (s, c = d) => c.querySelector(s);
-  const $$ = (s, c = d) => [...c.querySelectorAll(s)];
+  const $$ = (s, c = d) => (c ? [...c.querySelectorAll(s)] : []);
 
-  /* ---------- Header: transparent over hero, solid after scroll ---------- */
+  /* ---------- Header: transparent over the hero, solid after scroll ---------- */
   const hdr = d.getElementById('hdr');
   const onScroll = () => hdr.classList.toggle('is-solid', window.scrollY > 40);
   onScroll();
   window.addEventListener('scroll', onScroll, { passive: true });
 
-  /* ---------- Mobile menu ---------- */
+  /* ---------- Desktop dropdowns: hover (CSS) + keyboard / touch toggle ---------- */
+  const dds = $$('.dd', hdr);
+  const closeAll = (except) => dds.forEach(x => { if (x !== except) { x.classList.remove('is-open'); $('.dd__btn', x).setAttribute('aria-expanded', 'false'); } });
+  dds.forEach(dd => {
+    const btn = $('.dd__btn', dd);
+    btn.addEventListener('click', e => {
+      e.preventDefault();
+      const open = !dd.classList.contains('is-open');
+      closeAll(dd);
+      dd.classList.toggle('is-open', open);
+      btn.setAttribute('aria-expanded', open);
+    });
+    dd.addEventListener('focusout', e => { if (!dd.contains(e.relatedTarget)) { dd.classList.remove('is-open'); btn.setAttribute('aria-expanded', 'false'); } });
+  });
+  d.addEventListener('click', e => { if (!e.target.closest('.dd')) closeAll(); });
+
+  /* ---------- Mobile menu + accordion submenus ---------- */
   const burger = $('.hdr__burger', hdr);
   const setMenu = (open) => {
     hdr.classList.toggle('is-open', open);
@@ -22,42 +38,52 @@
   };
   burger.addEventListener('click', () => setMenu(!hdr.classList.contains('is-open')));
   $$('.mnav a').forEach(a => a.addEventListener('click', () => setMenu(false)));
-  d.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+  $$('.mnav__toggle').forEach(b => b.addEventListener('click', () => {
+    const g = b.closest('.mnav__group');
+    const open = !g.classList.contains('is-open');
+    g.classList.toggle('is-open', open);
+    b.setAttribute('aria-expanded', open);
+  }));
+  d.addEventListener('keydown', e => { if (e.key === 'Escape') { setMenu(false); closeAll(); } });
 
-  /* ---------- Hero load sequence ---------- */
-  // split H1 into masked words (keeps <em>)
-  const h1 = $('.hero h1');
-  let wi = 0;
-  const split = (node) => {
-    [...node.childNodes].forEach(n => {
-      if (n.nodeType === 3) {
-        const frag = d.createDocumentFragment();
-        n.textContent.split(/(\s+)/).forEach(part => {
-          if (!part) return;
-          if (/^\s+$/.test(part)) { frag.append(' '); return; }
-          const w = d.createElement('span'); w.className = 'w';
-          const i = d.createElement('span'); i.textContent = part;
-          i.style.setProperty('--d', `${250 + wi++ * 70}ms`);
-          w.append(i); frag.append(w);
-        });
-        n.replaceWith(frag);
-      } else if (n.nodeType === 1) split(n);
+  /* ---------- Hero load sequence (home .hero and inner .phero) ---------- */
+  const hero = $('.hero, .phero');
+  let after = 400;
+  if (hero) {
+    const h1 = $('h1', hero);
+    let wi = 0;
+    const split = (node) => {
+      [...node.childNodes].forEach(n => {
+        if (n.nodeType === 3) {
+          const frag = d.createDocumentFragment();
+          n.textContent.split(/(\s+)/).forEach(part => {
+            if (!part) return;
+            if (/^\s+$/.test(part)) { frag.append(' '); return; }
+            const w = d.createElement('span'); w.className = 'w';
+            const i = d.createElement('span'); i.textContent = part;
+            i.style.setProperty('--d', `${250 + wi++ * 70}ms`);
+            w.append(i); frag.append(w);
+          });
+          n.replaceWith(frag);
+        } else if (n.nodeType === 1 && n.tagName !== 'BR') split(n);
+      });
+    };
+    if (h1) {
+      h1.setAttribute('aria-label', h1.textContent.replace(/\s+/g, ' ').trim());
+      split(h1);
+      $$('.w', h1).forEach(w => w.setAttribute('aria-hidden', 'true'));
+    }
+    [...$$('.hero__spread span', hero), ...$$('.crumbs, .eyebrow', hero)].forEach((el, i) => {
+      el.classList.add('ld'); el.style.setProperty('--d', `${100 + i * 90}ms`);
     });
-  };
-  h1.setAttribute('aria-label', h1.textContent);
-  split(h1);
-  $$('.w', h1).forEach(w => w.setAttribute('aria-hidden', 'true'));
-
-  const heroSeq = [
-    ...$$('.hero__spread span'),
-    $('.hero .eyebrow'),
-  ];
-  heroSeq.forEach((el, i) => { el.classList.add('ld'); el.style.setProperty('--d', `${100 + i * 90}ms`); });
-  const after = 250 + wi * 70 + 150;
-  [$('.hero__lead'), $('.hero__btns'), $('.hero__card')].forEach((el, i) => {
-    el.classList.add('ld'); el.style.setProperty('--d', `${after + i * 150}ms`);
-  });
-  $$('.hero__stats-in > div').forEach((el, i) => el.style.setProperty('--d', `${after + 300 + i * 110}ms`));
+    after = 250 + wi * 70 + 150;
+    $$('.hero__lead, .hero__btns, .hero__card, .phero__lead, .phero__aside, .phero__btns', hero).forEach((el, i) => {
+      el.classList.add('ld'); el.style.setProperty('--d', `${after + i * 150}ms`);
+    });
+    $$('.hero__stats-in > div').forEach((el, i) => el.style.setProperty('--d', `${after + 300 + i * 110}ms`));
+    const bg = $('.hero__bg, .phero__bg', hero);
+    if (reduce && bg && bg.pause) { bg.autoplay = false; bg.pause(); }
+  }
 
   if (!reduce) $$('[data-count]').forEach(el => { el.textContent = el.dataset.from || 0; });
   let started = false;
@@ -67,31 +93,23 @@
     setTimeout(() => $$('.hero__stats [data-count]').forEach(count), after + 300);
   };
   // double rAF so the hidden state paints first; timeout fallback if rAF is throttled
-  const start = () => { requestAnimationFrame(() => requestAnimationFrame(go)); setTimeout(go, 300); };
-  // hero is a video with a poster: start the intro right away, don't wait for the video
-  const bg = $('.hero__bg');
-  start();
-  if (reduce && bg.pause) { bg.autoplay = false; bg.pause(); }
+  requestAnimationFrame(() => requestAnimationFrame(go)); setTimeout(go, 300);
 
   /* ---------- Scroll reveals (FormWise "Fade Up 1st / 2nd") ---------- */
-  const first = '.intro .eyebrow, .statement, .sec-head, .quals__lead > *, .areas__lead > *, .careers__txt > *, .cta__txt > *, .cta__card, .trust p, .ftr__brand';
-  const groups = '.feats, .sec-cards, .quals__grid, .areas__list, .steps, .proof__in, .ftr__top';
+  const first = '.intro .eyebrow, .statement, .sec-head, .quals__lead > *, .areas__lead > *, .careers__txt > *, .cta__txt > *, .cta__card, .trust p, .ftr__brand, [data-up]';
+  const groups = '.feats, .sec-cards, .quals__grid, .areas__list, .steps, .proof__in, .ftr__top, [data-stagger]';
   const tag = (el, delay) => { if (!el.hasAttribute('data-fx')) el.setAttribute('data-fx', 'up'); el.style.setProperty('--d', `${delay}ms`); };
 
-  // headers: own element, small stagger between siblings
   $$(first).forEach(el => {
     const sibs = el.parentElement ? [...el.parentElement.children].filter(c => c.matches(first)) : [el];
     tag(el, Math.max(0, sibs.indexOf(el)) * 60);
   });
-  // grids: children enter 300ms after, staggered 120ms
   $$(groups).forEach(g => [...g.children].forEach((c, i) => {
     if (c.matches(first)) return;
     tag(c, 120 + i * 80);
   }));
-  // services block + marquee as single "2nd" items
   ['.svc', '.marquee'].forEach(s => { const el = $(s); if (el) tag(el, 300); });
-  // image curtains
-  $$('.offer__panel, .careers__img').forEach((el, i) => {
+  $$('.offer__panel, .careers__img, [data-clip]').forEach((el, i) => {
     el.setAttribute('data-fx', 'clip');
     el.style.setProperty('--d', `${(i % 2) * 150}ms`);
   });
@@ -130,32 +148,33 @@
     requestAnimationFrame(tick);
   }
 
-  /* ---------- Services tabs (click; FormWise fade 300ms) ---------- */
+  /* ---------- Services tabs (home only) ---------- */
   const list = $('.svc__list');
-  const tabs = $$('[role=tab]', list);
-  const select = (name, focus) => {
-    tabs.forEach(t => {
-      const on = t.dataset.tab === name;
-      t.setAttribute('aria-selected', on);
-      t.tabIndex = on ? 0 : -1;
-      d.getElementById(t.getAttribute('aria-controls')).hidden = !on;
-      if (on && focus) t.focus();
-      if (on && list.scrollWidth > list.clientWidth) list.scrollTo({ left: t.offsetLeft - 16, behavior: 'smooth' });
+  if (list) {
+    const tabs = $$('[role=tab]', list);
+    const select = (name, focus) => {
+      tabs.forEach(t => {
+        const on = t.dataset.tab === name;
+        t.setAttribute('aria-selected', on);
+        t.tabIndex = on ? 0 : -1;
+        d.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+        if (on && focus) t.focus();
+        if (on && list.scrollWidth > list.clientWidth) list.scrollTo({ left: t.offsetLeft - 16, behavior: 'smooth' });
+      });
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => select(t.dataset.tab));
+      t.addEventListener('keydown', e => {
+        const k = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+        if (!k) return;
+        e.preventDefault();
+        select(tabs[(i + k + tabs.length) % tabs.length].dataset.tab, true);
+      });
     });
-  };
-  tabs.forEach((t, i) => {
-    t.addEventListener('click', () => select(t.dataset.tab));
-    t.addEventListener('keydown', e => {
-      const k = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
-      if (!k) return;
-      e.preventDefault();
-      select(tabs[(i + k + tabs.length) % tabs.length].dataset.tab, true);
-    });
-  });
-  $$('.offer__panel[data-tab]').forEach(p => p.addEventListener('click', () => select(p.dataset.tab)));
+  }
 
-  /* ---------- Offer videos: play only while visible; poster only for reduced motion ---------- */
-  const vids = $$('.offer__vid');
+  /* ---------- Background videos: play only while visible ---------- */
+  const vids = $$('.offer__vid, video[data-inview]');
   if (reduce) vids.forEach(v => { v.autoplay = false; v.pause(); });
   else if ('IntersectionObserver' in window) {
     const vio = new IntersectionObserver(es => es.forEach(e => {
@@ -172,15 +191,13 @@
     mq.append(clone);
   }
 
-  /* ---------- Testimonial slider: ONE clock drives both the progress bar and the slide change ----------
-     (previously a CSS animation + a separate setTimeout drifted apart on hover / arrow clicks / touch) */
+  /* ---------- Testimonial slider: ONE clock drives the progress bar and the slide change ---------- */
   const box = $('.proof__quote');
   if (box) {
     const slides = $$('.proof__slide', box);
     const fills = $$('.proof__prog i', box).map(b => { const f = d.createElement('span'); b.append(f); return f; });
     const T = 6500;
     let cur = 0, elapsed = 0, last = 0, onScreen = false, raf = 0;
-
     const paint = () => fills.forEach((f, i) => {
       f.style.transform = `scaleX(${i < cur ? 1 : i === cur ? Math.min(1, elapsed / T) : 0})`;
     });
@@ -192,17 +209,62 @@
     };
     const tick = (now) => {
       raf = 0;
-      if (!onScreen || d.hidden) { last = 0; return; }   // paused: resumes where it left off
-      if (last) elapsed += Math.min(now - last, 250);   // guard against big gaps (throttled frames)
+      if (!onScreen || d.hidden) { last = 0; return; }
+      if (last) elapsed += Math.min(now - last, 250);
       last = now;
       if (elapsed >= T) show(cur + 1); else paint();
       raf = requestAnimationFrame(tick);
     };
     const run = () => { if (!reduce && !raf) { last = 0; raf = requestAnimationFrame(tick); } };
-
     $$('.proof__btn', box).forEach(b => b.addEventListener('click', () => { show(cur + +b.dataset.dir); run(); }));
-    d.addEventListener('visibilitychange', () => { last = 0; run(); }); // resume without jumping after a tab switch
+    d.addEventListener('visibilitychange', () => { last = 0; run(); });
     new IntersectionObserver(([en]) => { onScreen = en.isIntersecting; run(); }, { threshold: .3 }).observe(box);
     show(0);
+  }
+
+  /* ---------- Deep links from submenus (page.html#section): land on the section reliably ---------- */
+  const toHash = () => {
+    const id = decodeURIComponent(location.hash.slice(1));
+    const t = id && d.getElementById(id);
+    if (!t) return;
+    const y = t.getBoundingClientRect().top + window.scrollY - (parseInt(getComputedStyle(root).scrollPaddingTop) || 0);
+    window.scrollTo({ top: y, behavior: 'instant' });
+  };
+  if (location.hash) {
+    if (d.readyState === 'complete') setTimeout(toHash, 60);
+    else window.addEventListener('load', () => setTimeout(toHash, 60));
+  }
+
+  /* ---------- FAQ accordions ---------- */
+  $$('.faq__q').forEach(q => q.addEventListener('click', () => {
+    const item = q.closest('.faq__item');
+    const open = !item.classList.contains('is-open');
+    item.classList.toggle('is-open', open);
+    q.setAttribute('aria-expanded', open);
+  }));
+
+  /* ---------- Contact form: static site, so compose an email in the visitor's mail app ---------- */
+  const form = $('#quote-form');
+  if (form) {
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      if (!form.reportValidity()) return;
+      const f = new FormData(form);
+      const lines = [
+        `Name: ${f.get('name')}`,
+        `Company: ${f.get('company') || '-'}`,
+        `Email: ${f.get('email')}`,
+        `Phone: ${f.get('phone') || '-'}`,
+        `Building type: ${f.get('industry')}`,
+        `Service: ${f.get('service')}`,
+        `Location: ${f.get('area')}`,
+        '',
+        f.get('message') || ''
+      ];
+      const subject = `Quote request – ${f.get('company') || f.get('name')}`;
+      location.href = `mailto:info@omegamaintenance.ca?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\n'))}`;
+      const ok = $('.form__ok', form);
+      if (ok) ok.hidden = false;
+    });
   }
 })();

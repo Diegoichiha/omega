@@ -9,6 +9,13 @@ Preview local: `omega-home` en `.claude/launch.json` → http://localhost:5250
 - Copy en inglés (cliente en Ontario), basado en el cuestionario. CTA principal = **View Qualifications**; secundario = email para cotizar.
 - Pedido del cliente: sin videos ni imágenes en movimiento, sin carruseles automáticos → solo un fade suave al entrar y tabs por clic. Cada sección enlaza a su página interna.
 
+## Sitio multipágina (build.py)
+- Cada página vive en `src/pages/*.html` (empieza con un JSON de title/description/nav). Para regenerar: `python build.py`, que escribe los `.html` en la raíz.
+- **No editar los `.html` de la raíz a mano**: se sobrescriben. El header (menú + submenús), el CTA y el footer están en `build.py`, junto con las listas SERVICES, INDUSTRIES y AREAS.
+- Páginas: index (Home), services, industries, about (incluye #credentials y #careers), service-areas y contact.
+- Los submenús enlazan a secciones con ancla (`industries.html#medical`, etc.). Si más adelante cada industria o ciudad necesita su propia URL para SEO (como plantea la V2), esas secciones ya tienen el contenido listo para separarse.
+- El formulario de Contact no tiene backend: abre el correo del visitante con el mensaje armado para info@omegamaintenance.ca. Para envío real hace falta un servicio (Formspree, Netlify Forms o el hosting final).
+
 ## Arquitectura SEO (Excel "V2 Rev - Site Architecture", Drive 1cqHW4v_…)
 - El Home apunta a "commercial cleaning services" (4,400/mes CA) y como apoyo a "janitorial services". Esas keywords están en title, meta, H1 y en el titular de Services.
 - Menú según la V2: Services · Industries Served · Service Areas · About · Contact. Careers y Privacy Policy van en el footer. "View Qualifications" sigue como CTA del header porque así lo pidió el cuestionario.

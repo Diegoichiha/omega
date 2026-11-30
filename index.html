@@ -11,43 +11,31 @@
 <link rel="stylesheet" href="assets/styles.css">
 <script>document.documentElement.classList.add('js')</script>
 </head>
-<body>
+<body class="home">
 
 <a class="skip" href="#main">Skip to content</a>
 
-<!-- ============ HEADER ============ -->
 <header class="hdr" id="hdr">
   <div class="hdr__in wrap">
-    <a href="#" class="hdr__logo" aria-label="Omega Superior Maintenance — Home">
+    <a href="index.html" class="hdr__logo" aria-label="Omega Superior Maintenance — Home">
       <img class="logo-w" src="assets/img/logo-white.png" alt="Omega Superior Maintenance Inc." width="160" height="47">
       <img class="logo-c" src="assets/img/logo-color.png" alt="" width="160" height="47" aria-hidden="true">
     </a>
-    <nav class="hdr__nav" aria-label="Main">
-      <a href="#services">Services</a>
-      <a href="#industries">Industries Served</a>
-      <a href="#areas">Service Areas</a>
-      <a href="#approach">About</a>
-      <a href="#contact">Contact</a>
-    </nav>
+    <nav class="hdr__nav" aria-label="Main"><div class="dd"><a class="dd__top" href="services.html">Services</a><button class="dd__btn" aria-expanded="false" aria-label="Services menu"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5"/></svg></button><div class="dd__panel dd__panel--c1"><div class="dd__links"><a href="services.html#janitorial"><b>Janitorial &amp; Office Cleaning</b><span>Daily, nightly &amp; periodic programs</span></a><a href="services.html#superintendent"><b>Superintendent Services</b><span>On-site &amp; relief superintendents</span></a><a href="services.html#maintenance"><b>Building Maintenance</b><span>Handyman, painting &amp; repairs</span></a><a href="services.html#carpet"><b>Commercial Carpet Cleaning</b><span>IICRC-standard methods</span></a><a href="services.html#windows"><b>Window Cleaning &amp; Power Washing</b><span>Glass, entrances &amp; garages</span></a><a href="services.html#turnover"><b>Turnover Cleaning</b><span>Suites ready for the next resident</span></a></div><a class="dd__all" href="services.html">All services <span class="arr">→</span></a></div></div><div class="dd"><a class="dd__top" href="industries.html">Industries Served</a><button class="dd__btn" aria-expanded="false" aria-label="Industries Served menu"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5"/></svg></button><div class="dd__panel dd__panel--c2"><div class="dd__links"><a href="industries.html#condominiums"><b>Condominiums</b><span>Condo corporations &amp; managers</span></a><a href="industries.html#apartments"><b>Apartment Buildings</b><span>Rental &amp; REIT portfolios</span></a><a href="industries.html#commercial"><b>Commercial &amp; Office Buildings</b><span>Office towers &amp; commercial</span></a><a href="industries.html#industrial"><b>Industrial Facilities &amp; Warehouses</b><span>Plants &amp; distribution</span></a><a href="industries.html#medical"><b>Medical Offices</b><span>Clinics &amp; healthcare suites</span></a><a href="industries.html#retail"><b>Shopping Centres</b><span>Malls &amp; retail plazas</span></a></div><a class="dd__all" href="industries.html">All industries <span class="arr">→</span></a></div></div><div class="dd"><a class="dd__top" href="service-areas.html">Service Areas</a><button class="dd__btn" aria-expanded="false" aria-label="Service Areas menu"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5"/></svg></button><div class="dd__panel dd__panel--c1"><div class="dd__links"><a href="service-areas.html#toronto"><b>Toronto &amp; GTA</b><span>Head office · North York</span></a><a href="service-areas.html#mississauga"><b>Mississauga</b><span>Peel Region</span></a><a href="service-areas.html#oakville"><b>Oakville</b><span>Halton Region</span></a><a href="service-areas.html#hamilton"><b>Hamilton</b><span>Golden Horseshoe</span></a><a href="service-areas.html#london"><b>London</b><span>Southwestern Ontario</span></a></div><a class="dd__all" href="service-areas.html">All service areas <span class="arr">→</span></a></div></div><a class="nav__link" href="about.html">About</a><a class="nav__link" href="contact.html">Contact</a></nav>
     <div class="hdr__cta">
       <a href="tel:+16474274410" class="hdr__tel">647-427-4410</a>
-      <a href="#qualifications" class="btn btn--accent btn--sm">View Qualifications</a>
+      <a href="index.html#qualifications" class="btn btn--accent btn--sm">View Qualifications</a>
       <button class="hdr__burger" aria-label="Open menu" aria-expanded="false" aria-controls="mnav"><span></span><span></span></button>
     </div>
   </div>
   <nav class="mnav" id="mnav" aria-label="Mobile">
-    <a href="#services">Services</a>
-    <a href="#industries">Industries Served</a>
-    <a href="#areas">Service Areas</a>
-    <a href="#approach">About</a>
-    <a href="#contact">Contact</a>
-    <a href="#qualifications" class="mnav__tel">View Qualifications →</a>
+    <div class="mnav__group"><div class="mnav__row"><a href="services.html">Services</a><button class="mnav__toggle" aria-expanded="false" aria-label="Show Services pages"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5"/></svg></button></div><div class="mnav__sub"><div><a href="services.html#janitorial">Janitorial &amp; Office Cleaning</a><a href="services.html#superintendent">Superintendent Services</a><a href="services.html#maintenance">Building Maintenance</a><a href="services.html#carpet">Commercial Carpet Cleaning</a><a href="services.html#windows">Window Cleaning &amp; Power Washing</a><a href="services.html#turnover">Turnover Cleaning</a></div></div></div><div class="mnav__group"><div class="mnav__row"><a href="industries.html">Industries Served</a><button class="mnav__toggle" aria-expanded="false" aria-label="Show Industries Served pages"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5"/></svg></button></div><div class="mnav__sub"><div><a href="industries.html#condominiums">Condominiums</a><a href="industries.html#apartments">Apartment Buildings</a><a href="industries.html#commercial">Commercial &amp; Office Buildings</a><a href="industries.html#industrial">Industrial Facilities &amp; Warehouses</a><a href="industries.html#medical">Medical Offices</a><a href="industries.html#retail">Shopping Centres</a></div></div></div><div class="mnav__group"><div class="mnav__row"><a href="service-areas.html">Service Areas</a><button class="mnav__toggle" aria-expanded="false" aria-label="Show Service Areas pages"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5"/></svg></button></div><div class="mnav__sub"><div><a href="service-areas.html#toronto">Toronto &amp; GTA</a><a href="service-areas.html#mississauga">Mississauga</a><a href="service-areas.html#oakville">Oakville</a><a href="service-areas.html#hamilton">Hamilton</a><a href="service-areas.html#london">London</a></div></div></div><div class="mnav__group"><div class="mnav__row"><a href="about.html">About</a></div></div><div class="mnav__group"><div class="mnav__row"><a href="contact.html">Contact</a></div></div>
+    <a href="index.html#qualifications" class="mnav__tel">View Qualifications →</a>
     <a href="tel:+16474274410" class="mnav__tel">647-427-4410</a>
   </nav>
 </header>
 
 <main id="main">
-
 <!-- ============ HERO ============ -->
 <section class="hero">
   <video class="hero__bg" autoplay muted loop playsinline preload="auto" poster="assets/video/hero-poster.jpg" aria-hidden="true">
@@ -65,7 +53,7 @@
         <p class="hero__lead">Janitorial and superintendent services that property managers, REITs and asset managers rely on to keep condominiums, apartment buildings, offices and industrial facilities in top condition — 24/7, 365 days a year.</p>
         <div class="hero__btns">
           <a href="#qualifications" class="btn btn--accent">View Qualifications <span class="arr">→</span></a>
-          <a href="mailto:info@omegamaintenance.ca?subject=Quote%20request" class="btn btn--ghost">Email for a Quote</a>
+          <a href="contact.html" class="btn btn--ghost">Request a Quote</a>
         </div>
       </div>
       <aside class="hero__card">
@@ -120,7 +108,7 @@
 
 <!-- ============ CORE OFFER (FormWise home1_offer: hover column grows 100%→150%) ============ -->
 <section class="offer" aria-label="Core services">
-  <a href="#services" class="offer__panel" data-tab="janitorial">
+  <a href="services.html#janitorial" class="offer__panel">
     <video class="offer__vid" autoplay muted loop playsinline preload="metadata" poster="assets/video/janitorial-poster.jpg" aria-hidden="true">
       <source src="assets/video/janitorial.mp4" type="video/mp4">
     </video>
@@ -134,7 +122,7 @@
       </div></div>
     </div>
   </a>
-  <a href="#services" class="offer__panel" data-tab="superintendent">
+  <a href="services.html#superintendent" class="offer__panel">
     <video class="offer__vid" autoplay muted loop playsinline preload="metadata" poster="assets/video/superintendent-poster.jpg" aria-hidden="true">
       <source src="assets/video/superintendent.mp4" type="video/mp4">
     </video>
@@ -176,7 +164,7 @@
             <h3>Commercial janitorial services, built around each building.</h3>
             <p>Every position gets a written duty schedule, flexible to the needs of the building. Trained cleaners deliver it, and area supervisors check it with formal audits.</p>
             <ul class="ticks"><li>Condo &amp; apartment common areas</li><li>Office buildings, washrooms &amp; kitchens</li><li>Industrial facilities &amp; warehouses</li></ul>
-            <a href="#contact" class="link">Learn more <span class="arr">→</span></a>
+            <a href="services.html#janitorial" class="link">Learn more <span class="arr">→</span></a>
           </div>
         </div>
         <div class="svc__panel" role="tabpanel" id="p-superintendent" aria-labelledby="t-superintendent" hidden>
@@ -186,7 +174,7 @@
             <h3>Expert building superintendents, backed by a full support team.</h3>
             <p>On-site superintendents who handle day-to-day building operations, resident requests and light maintenance, with Omega's supervision behind them. Relief superintendent coverage is available for preferred clients.</p>
             <ul class="ticks"><li>Building checks &amp; contractor coordination</li><li>Resident service &amp; move-in / move-out</li><li>Relief superintendent coverage</li></ul>
-            <a href="#contact" class="link">Learn more <span class="arr">→</span></a>
+            <a href="services.html#superintendent" class="link">Learn more <span class="arr">→</span></a>
           </div>
         </div>
         <div class="svc__panel" role="tabpanel" id="p-maintenance" aria-labelledby="t-maintenance" hidden>
@@ -196,7 +184,7 @@
             <h3>Property maintenance handled by the team already on site.</h3>
             <p>Handyman work, painting and condominium maintenance delivered alongside your cleaning program, so you coordinate fewer vendors.</p>
             <ul class="ticks"><li>Commercial handyman services</li><li>Common-area painting &amp; touch-ups</li><li>Condominium maintenance</li></ul>
-            <a href="#contact" class="link">Learn more <span class="arr">→</span></a>
+            <a href="services.html#maintenance" class="link">Learn more <span class="arr">→</span></a>
           </div>
         </div>
         <div class="svc__panel" role="tabpanel" id="p-carpet" aria-labelledby="t-carpet" hidden>
@@ -206,7 +194,7 @@
             <h3>Corridor, lobby and office carpet care that extends asset life.</h3>
             <p>Scheduled deep extraction and spot treatment for condominium corridors and commercial floors across Toronto and the GTA, using IICRC-standard methods.</p>
             <ul class="ticks"><li>Condo corridor carpet programs</li><li>Commercial carpet extraction</li><li>Stain &amp; odour treatment</li></ul>
-            <a href="#contact" class="link">Learn more <span class="arr">→</span></a>
+            <a href="services.html#carpet" class="link">Learn more <span class="arr">→</span></a>
           </div>
         </div>
         <div class="svc__panel" role="tabpanel" id="p-windows" aria-labelledby="t-windows" hidden>
@@ -216,7 +204,7 @@
             <h3>Clean glass and entrances for a first impression that lasts.</h3>
             <p>Window cleaning and power washing for entrances, garages, walkways and building exteriors, scheduled with your regular program.</p>
             <ul class="ticks"><li>Interior &amp; exterior window cleaning</li><li>Power washing of entrances &amp; walkways</li><li>Garage &amp; loading area cleaning</li></ul>
-            <a href="#contact" class="link">Learn more <span class="arr">→</span></a>
+            <a href="services.html#windows" class="link">Learn more <span class="arr">→</span></a>
           </div>
         </div>
         <div class="svc__panel" role="tabpanel" id="p-turnover" aria-labelledby="t-turnover" hidden>
@@ -226,7 +214,7 @@
             <h3>Suites cleaned and ready for the next resident, on schedule.</h3>
             <p>Move-out and turnover cleaning for apartment buildings, coordinated with your leasing team so units are ready when you need them.</p>
             <ul class="ticks"><li>Suite move-out cleaning</li><li>Appliance, kitchen &amp; washroom detail</li><li>Coordinated with leasing schedules</li></ul>
-            <a href="#contact" class="link">Learn more <span class="arr">→</span></a>
+            <a href="services.html#turnover" class="link">Learn more <span class="arr">→</span></a>
           </div>
         </div>
       </div>
@@ -243,7 +231,7 @@
       <p class="sub">Each building type has its own standards, schedules and expectations. We build the service around yours.</p>
     </div>
     <div class="sec-cards">
-      <a href="#contact" class="sec-card">
+      <a href="industries.html#condominiums" class="sec-card">
         <figure><img src="assets/img/sector-residential.jpg" alt="Condominium tower" loading="lazy"></figure>
         <div class="sec-card__b">
           <span class="sec-card__k">01 — Multi-residential</span>
@@ -252,7 +240,7 @@
           <span class="link link--light">Condo cleaning services <span class="arr">→</span></span>
         </div>
       </a>
-      <a href="#contact" class="sec-card">
+      <a href="industries.html#apartments" class="sec-card">
         <figure><img src="assets/img/sector-apartments.jpg" alt="Apartment building facade" loading="lazy"></figure>
         <div class="sec-card__b">
           <span class="sec-card__k">02 — Multi-residential</span>
@@ -261,7 +249,7 @@
           <span class="link link--light">Apartment building cleaning <span class="arr">→</span></span>
         </div>
       </a>
-      <a href="#contact" class="sec-card">
+      <a href="industries.html#commercial" class="sec-card">
         <figure><img src="assets/img/sector-commercial.jpg" alt="Open-plan office floor" loading="lazy"></figure>
         <div class="sec-card__b">
           <span class="sec-card__k">03 — Commercial</span>
@@ -270,7 +258,7 @@
           <span class="link link--light">Office cleaning services <span class="arr">→</span></span>
         </div>
       </a>
-      <a href="#contact" class="sec-card">
+      <a href="industries.html#industrial" class="sec-card">
         <figure><img src="assets/img/sector-industrial.jpg" alt="Warehouse interior with racking" loading="lazy"></figure>
         <div class="sec-card__b">
           <span class="sec-card__k">04 — Industrial</span>
@@ -279,7 +267,7 @@
           <span class="link link--light">Industrial facility cleaning <span class="arr">→</span></span>
         </div>
       </a>
-      <a href="#contact" class="sec-card">
+      <a href="industries.html#medical" class="sec-card">
         <figure><img src="assets/img/sector-medical.jpg" alt="Medical clinic reception" loading="lazy"></figure>
         <div class="sec-card__b">
           <span class="sec-card__k">05 — Healthcare</span>
@@ -288,7 +276,7 @@
           <span class="link link--light">Medical office cleaning <span class="arr">→</span></span>
         </div>
       </a>
-      <a href="#contact" class="sec-card">
+      <a href="industries.html#retail" class="sec-card">
         <figure><img src="assets/img/sector-retail.jpg" alt="Shopping centre interior" loading="lazy"></figure>
         <div class="sec-card__b">
           <span class="sec-card__k">06 — Retail</span>
@@ -317,14 +305,14 @@
       <p class="eyebrow">Service Areas</p>
       <h2>Commercial cleaning services across Ontario</h2>
       <p>Local teams in Toronto and the GTA, with regional reach across Southern Ontario. Field teams work 24/7, 365 days a year.</p>
-      <a href="#contact" class="btn btn--dark">Check your location <span class="arr">→</span></a>
+      <a href="service-areas.html" class="btn btn--dark">View all service areas <span class="arr">→</span></a>
     </div>
     <ul class="areas__list">
-      <li><a href="#contact"><span class="areas__n">01</span><b>Toronto &amp; GTA</b><em>Head office · North York</em><span class="arr">→</span></a></li>
-      <li><a href="#contact"><span class="areas__n">02</span><b>Mississauga</b><em>Office &amp; janitorial services</em><span class="arr">→</span></a></li>
-      <li><a href="#contact"><span class="areas__n">03</span><b>Oakville</b><em>Commercial cleaning</em><span class="arr">→</span></a></li>
-      <li><a href="#contact"><span class="areas__n">04</span><b>Hamilton</b><em>Janitorial &amp; industrial cleaning</em><span class="arr">→</span></a></li>
-      <li><a href="#contact"><span class="areas__n">05</span><b>London</b><em>Janitorial services</em><span class="arr">→</span></a></li>
+      <li><a href="service-areas.html#toronto"><span class="areas__n">01</span><b>Toronto &amp; GTA</b><em>Head office · North York</em><span class="arr">→</span></a></li>
+      <li><a href="service-areas.html#mississauga"><span class="areas__n">02</span><b>Mississauga</b><em>Office &amp; janitorial services</em><span class="arr">→</span></a></li>
+      <li><a href="service-areas.html#oakville"><span class="areas__n">03</span><b>Oakville</b><em>Commercial cleaning</em><span class="arr">→</span></a></li>
+      <li><a href="service-areas.html#hamilton"><span class="areas__n">04</span><b>Hamilton</b><em>Janitorial &amp; industrial cleaning</em><span class="arr">→</span></a></li>
+      <li><a href="service-areas.html#london"><span class="areas__n">05</span><b>London</b><em>Janitorial services</em><span class="arr">→</span></a></li>
     </ul>
   </div>
 </section>
@@ -337,7 +325,7 @@
       <h2>RFP&#8209;ready.<br>Portfolio&#8209;proven.</h2>
       <p>Procurement teams need to know a vendor can deliver high-end, large-scale work across multiple sites. Here is what Omega brings to the table.</p>
       <div class="quals__btns">
-        <a href="#contact" class="btn btn--dark">View Full Qualifications <span class="arr">→</span></a>
+        <a href="about.html#credentials" class="btn btn--dark">View Full Qualifications <span class="arr">→</span></a>
         <a href="mailto:info@omegamaintenance.ca?subject=RFP%20%2F%20Procurement%20inquiry" class="link">RFP inquiries: info@omegamaintenance.ca</a>
       </div>
     </div>
@@ -434,9 +422,10 @@
     </div>
   </div>
 </section>
+</main>
 
-<!-- ============ CTA / CONTACT ============ -->
-<section class="cta" id="contact">
+<!-- ============ CTA ============ -->
+<section class="cta" id="get-started">
   <img class="cta__bg" src="assets/img/hero-towers.jpg" alt="" loading="lazy">
   <div class="cta__shade"></div>
   <div class="wrap cta__in">
@@ -445,7 +434,7 @@
       <h2>Let's talk about your portfolio.</h2>
       <p>Tell us about your buildings and we'll show you how Omega would handle them — scope, staffing and supervision.</p>
       <div class="hero__btns">
-        <a href="mailto:info@omegamaintenance.ca?subject=Quote%20request" class="btn btn--accent">Email for a Quote <span class="arr">→</span></a>
+        <a href="contact.html" class="btn btn--accent">Request a Quote <span class="arr">→</span></a>
         <a href="tel:+16474274410" class="btn btn--ghost">Call 647-427-4410</a>
       </div>
     </div>
@@ -462,36 +451,24 @@
   </div>
 </section>
 
-</main>
-
-<!-- ============ FOOTER ============ -->
 <footer class="ftr">
   <div class="wrap">
     <div class="ftr__top">
       <div class="ftr__brand">
         <img src="assets/img/logo-white.png" alt="Omega Superior Maintenance Inc." width="200" height="58" loading="lazy">
-        <p>Professionally managed janitorial and superintendent services for the GTA and Southern Ontario.</p>
+        <p>Commercial cleaning and janitorial services, professionally managed, for Toronto, the GTA and Southern Ontario.</p>
         <ul class="ftr__social">
           <li><a href="https://www.linkedin.com/company/omegasuperiormaintenance/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M4.5 3a2 2 0 110 4 2 2 0 010-4zM3 9h3v12H3zM9 9h3v1.7c.5-.9 1.7-2 3.6-2 3.4 0 4.4 2.1 4.4 5.3V21h-3v-6.2c0-1.6-.3-3-2.1-3-1.9 0-2.9 1.1-2.9 3.1V21H9z"/></svg></a></li>
           <li><a href="https://www.facebook.com/OmegaSuperiorMaintenance" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M14 8V6.3c0-.8.2-1.3 1.4-1.3H17V2h-2.6C11.4 2 10.5 3.6 10.5 6v2H8v3h2.5v11H14V11h2.6l.4-3z"/></svg></a></li>
           <li><a href="https://www.instagram.com/omegasuperiormaintenance/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M7.5 2h9A5.5 5.5 0 0122 7.5v9a5.5 5.5 0 01-5.5 5.5h-9A5.5 5.5 0 012 16.5v-9A5.5 5.5 0 017.5 2zm0 2A3.5 3.5 0 004 7.5v9A3.5 3.5 0 007.5 20h9a3.5 3.5 0 003.5-3.5v-9A3.5 3.5 0 0016.5 4zM12 7a5 5 0 110 10 5 5 0 010-10zm0 2a3 3 0 100 6 3 3 0 000-6zm5.3-3.3a1.2 1.2 0 110 2.4 1.2 1.2 0 010-2.4z"/></svg></a></li>
         </ul>
       </div>
-      <div class="ftr__col">
-        <h4>Services</h4>
-        <a href="#services">Janitorial &amp; Office Cleaning</a><a href="#services">Superintendent Services</a><a href="#services">Building Maintenance</a><a href="#services">Commercial Carpet Cleaning</a><a href="#services">Window Cleaning &amp; Power Washing</a><a href="#services">Turnover Cleaning</a>
-      </div>
-      <div class="ftr__col">
-        <h4>Industries Served</h4>
-        <a href="#industries">Condominiums</a><a href="#industries">Apartment Buildings</a><a href="#industries">Commercial &amp; Office Buildings</a><a href="#industries">Industrial Facilities &amp; Warehouses</a><a href="#industries">Medical Offices</a><a href="#industries">Shopping Centres</a>
-      </div>
-      <div class="ftr__col">
-        <h4>Service Areas</h4>
-        <a href="#areas">Toronto &amp; GTA</a><a href="#areas">Mississauga</a><a href="#areas">Oakville</a><a href="#areas">Hamilton</a><a href="#areas">London</a>
-      </div>
+      <div class="ftr__col"><h4><a href="services.html">Services</a></h4><a href="services.html#janitorial">Janitorial &amp; Office Cleaning</a><a href="services.html#superintendent">Superintendent Services</a><a href="services.html#maintenance">Building Maintenance</a><a href="services.html#carpet">Commercial Carpet Cleaning</a><a href="services.html#windows">Window Cleaning &amp; Power Washing</a><a href="services.html#turnover">Turnover Cleaning</a></div>
+      <div class="ftr__col"><h4><a href="industries.html">Industries Served</a></h4><a href="industries.html#condominiums">Condominiums</a><a href="industries.html#apartments">Apartment Buildings</a><a href="industries.html#commercial">Commercial &amp; Office Buildings</a><a href="industries.html#industrial">Industrial Facilities &amp; Warehouses</a><a href="industries.html#medical">Medical Offices</a><a href="industries.html#retail">Shopping Centres</a></div>
+      <div class="ftr__col"><h4><a href="service-areas.html">Service Areas</a></h4><a href="service-areas.html#toronto">Toronto &amp; GTA</a><a href="service-areas.html#mississauga">Mississauga</a><a href="service-areas.html#oakville">Oakville</a><a href="service-areas.html#hamilton">Hamilton</a><a href="service-areas.html#london">London</a></div>
       <div class="ftr__col">
         <h4>Company</h4>
-        <a href="#approach">About Omega</a><a href="#qualifications">Qualifications</a><a href="#careers">Careers</a><a href="#contact">Contact</a><a href="#">Privacy Policy</a>
+        <a href="about.html">About Omega</a><a href="index.html#qualifications">Qualifications</a><a href="about.html#careers">Careers</a><a href="contact.html">Contact</a><a href="#">Privacy Policy</a>
       </div>
     </div>
     <div class="ftr__bars" aria-hidden="true"><i></i><i></i><i></i></div>
