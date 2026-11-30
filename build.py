@@ -27,7 +27,7 @@ SERVICES = [
     ("janitorial", "Janitorial &amp; Office Cleaning", "Daily, nightly &amp; periodic programs"),
     ("superintendent", "Superintendent Services", "On-site &amp; relief superintendents"),
     ("maintenance", "Building Maintenance", "Handyman, painting &amp; repairs"),
-    ("carpet", "Commercial Carpet Cleaning", "IICRC-standard methods"),
+    ("carpet", "Commercial Carpet &amp; Floor Cleaning", "Extraction, encapsulation &amp; floor care"),
     ("windows", "Window Cleaning &amp; Power Washing", "Glass, entrances &amp; garages"),
     ("turnover", "Turnover Cleaning", "Suites ready for the next resident"),
 ]

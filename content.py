@@ -6,11 +6,11 @@ FAQ answers come from the Excel "Services & FAQ" sheet; nothing else is claimed.
 
 # Short service descriptions reused on detail pages: id -> (label, generic text)
 SERVICE_INFO = {
-    "janitorial": ("Janitorial &amp; Office Cleaning", "Daily, nightly and periodic cleaning programs, with a written duty schedule for every position."),
+    "janitorial": ("Janitorial &amp; Office Cleaning", "Day and night cleaning programs with green products, with a written duty schedule for every position."),
     "superintendent": ("Superintendent Services", "On-site superintendents backed by area supervisors, with relief coverage for preferred clients."),
-    "maintenance": ("Building Maintenance", "Handyman work, painting and minor repairs by the team already on site."),
-    "carpet": ("Commercial Carpet Cleaning", "Scheduled extraction and spot treatment using IICRC-standard methods."),
-    "windows": ("Window Cleaning &amp; Power Washing", "Glass, entrances, walkways, garages and loading areas."),
+    "maintenance": ("Building Maintenance", "Handyman work, interior and exterior painting, minor repairs and drain flushing."),
+    "carpet": ("Commercial Carpet &amp; Floor Cleaning", "Hot water extraction, encapsulation and hard-floor care by IICRC-certified technicians."),
+    "windows": ("Window Cleaning &amp; Power Washing", "Low-rise and high-rise windows, plus hot-water power washing for garages and walkways."),
     "turnover": ("Turnover Cleaning", "Move-out cleaning so suites are ready for the next resident on schedule."),
 }
 
@@ -37,10 +37,10 @@ INDUSTRY_PAGES = [
         ],
         "services": {
             "janitorial": "Common areas, lobbies, corridors, amenity rooms, garbage and recycling rooms.",
-            "superintendent": "Building superintendents for day-to-day operations and resident requests.",
+            "superintendent": "Superintendents who supervise subcontractors, handle deliveries and meet regularly with residents and management.",
             "carpet": "Condo carpet cleaning programs for corridors and common areas.",
-            "windows": "Lobby glass, entrances, garages and walkways.",
-            "maintenance": "Condominium maintenance, painting and minor repairs.",
+            "windows": "Lobby glass, entrances and hot-water power washing for underground garages.",
+            "maintenance": "Condominium maintenance, painting, minor repairs and drain flushing.",
         },
         "faq": [
             ("How much training do your cleaners receive?", "All staff receive specific on-site training, including procedures for equipment, chemicals, dilution control and the damp mop method."),
@@ -66,7 +66,7 @@ INDUSTRY_PAGES = [
             "When a suite turns over, our turnover cleaning gets it ready for the next resident, coordinated with your leasing team.",
         ],
         "services": {
-            "janitorial": "Apartment building cleaning for common areas, laundry rooms and garbage rooms.",
+            "janitorial": "Apartment building cleaning, day porter and housekeeping for common areas, laundry and garbage rooms.",
             "turnover": "Move-out and turnover cleaning for vacant suites.",
             "superintendent": "Superintendents for daily building operations and resident service.",
             "maintenance": "Suite repairs, painting and handyman work.",
@@ -89,11 +89,11 @@ INDUSTRY_PAGES = [
         "intro_h": "A clean, ready workplace every morning",
         "intro_statement": "After-hours office cleaning that keeps tenants satisfied and gives property managers documented results.",
         "intro": [
-            "Office buildings are judged by tenants every morning. Omega's office cleaning programs run after hours, to a written duty schedule for each position, so suites, washrooms and common areas are ready when tenants arrive.",
+            "Office buildings are judged by tenants every morning. Omega's office cleaning programs run day or night, to a written duty schedule for each position, for offices, law firms and financial institutions. We clean high-touch areas like phones, keyboards and kitchenettes, and can supply and manage washroom consumables.",
             "Staff can be background-checked as required by the building or client, and area supervisors audit every site with photos and scores.",
         ],
         "services": {
-            "janitorial": "Office suites, boardrooms, washrooms, kitchens and common areas.",
+            "janitorial": "Office suites, boardrooms, washrooms, kitchenettes, high-touch surfaces and consumables.",
             "carpet": "Commercial carpet cleaning for office floors and corridors.",
             "windows": "Interior glass, entrances and lobby glazing.",
             "maintenance": "Commercial handyman services and minor repairs.",
@@ -115,12 +115,12 @@ INDUSTRY_PAGES = [
         "intro_h": "Cleaning that works around your operations",
         "intro_statement": "Production floors, warehouses, lunchrooms and offices, cleaned without getting in the way of your shifts.",
         "intro": [
-            "Industrial facilities need cleaning crews that understand safety, chemicals and schedules. Omega's staff are WHMIS trained and receive on-site training on equipment, chemicals and dilution control.",
+            "Industrial facilities need cleaning crews that understand safety, chemicals and schedules. Omega cleans manufacturing plants, warehouses and food-grade facilities. Our staff are WHMIS trained, receive on-site training on equipment, chemicals and dilution control, and we hold health &amp; safety compliance certifications including Avetta, ComplyWorks, BROWZ and ISN.",
             "We plan cleaning around your shifts and production schedule, and area supervisors audit every site with photos and scores.",
         ],
         "services": {
             "janitorial": "Industrial janitorial for production areas, lunchrooms, washrooms and offices.",
-            "windows": "Power washing for loading areas, entrances and walkways.",
+            "windows": "Hot-water power washing that lifts oil and dirt from loading areas, garages and walkways.",
             "maintenance": "Building maintenance and minor repairs.",
         },
         "faq": [

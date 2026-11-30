@@ -29,7 +29,23 @@ Preview local: `omega-home` en `.claude/launch.json` → http://localhost:5250
 - Del FAQ: entrenamiento WHMIS y en sitio, supervisores de área con portafolio y visitas, auditorías con fotos y puntajes, cronograma por puesto, verificación de antecedentes, cobertura por enfermedad y vacaciones.
 - Fotos nuevas (Unsplash, placeholder): sector-medical.jpg y sector-retail.jpg. sector-apartments.jpg reutiliza la fachada de apartamentos.
 
+## Contenido tomado del sitio actual (omegasuperiormaintenance.com)
+- Janitorial: lista de tareas, servicio de día/noche, zonas de alto contacto, insumos, productos green, sectores (law firms, financial institutions, food-grade, manufacturing).
+- Certificaciones de seguridad: Avetta, ComplyWorks, BROWZ, ISN, Contractor Check, Global Risk Management Solutions. Además: fully insured & bonded.
+- Superintendent: las 6 funciones, la inspección inicial y el concepto de "eyes and ears".
+- Carpet & Floor: extracción con agua caliente, encapsulado, espuma seca, cada 3–4 meses, técnicos IICRC, pisos duros (strip/refinish/seal/polish).
+- Windows: low-rise y high-rise, lavado a presión de garajes con agua caliente. Maintenance: pintura interior/exterior y drain flushing.
+- About: day porter, housekeeping y respuesta a emergencias de inundación e incendio con Access Restoration Services (ARS).
+
+### Del sitio actual que NO se usó (confirmar antes)
+- "Since 1998" y "Ontario y Quebec" (el cuestionario dice 2014 y Ontario).
+- Teléfono toll-free 1-833-763-0414 y direcciones 31 Densley Ave (Toronto), 70 Unsworth Dr (Hamilton) y 591 Colby Dr (Waterloo). Se dejó solo lo del cuestionario: 3858 Chesswood Dr y 647-427-4410.
+- Ciudades Kitchener, Barrie, Windsor y Ottawa: no están en la V2.
+- Servicios Emergency Cleaning y Decontamination como páginas propias, reemplazo de vidrios, garantía de pintura y "hundreds of buildings in our care".
+- Equipo (Jimmy Valais, Alexander Christie): el cuestionario pide no poner bios por ahora.
+
 ## Pendientes / por validar con el cliente
+- Confirmar que siguen vigentes las certificaciones Avetta/ComplyWorks/BROWZ/ISN, la alianza con ARS y la limpieza de ventanas en edificios altos (todo viene del sitio actual).
 - Relief superintendent: el FAQ dice "solo para clientes preferentes". En la web se puso "available for preferred clients"; confirmar si quieren mostrarlo.
 - Shopping Centres no tiene keyword en el Excel (N/A).
 - **Año de fundación**: el cuestionario dice 2014, el sitio actual dice "Since 1998". Se usó 2014.
