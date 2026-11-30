@@ -231,13 +231,25 @@ def faq_html(items):
     )
 
 
+# Line icons per service (24x24, stroke) — shown on service cards
+SVC_ICONS = {
+    "janitorial": '<path d="M9 8h5v3l2 2v8H8v-8l1-2z"/><path d="M9 8V5h4l3 2"/><path d="M19 4.5h.01M20.5 7h.01M20.5 2.5h.01"/><path d="M8 16h8"/>',
+    "superintendent": '<circle cx="12" cy="8" r="3.2"/><path d="M5 21c0-3.9 3.1-7 7-7s7 3.1 7 7"/><path d="M7.5 5.5c1.2-1.6 2.7-2.3 4.5-2.3s3.3.7 4.5 2.3"/>',
+    "maintenance": '<path d="M14.7 6.3a4 4 0 00-5.3 5.3L3.5 17.5a1.4 1.4 0 002 2l5.9-5.9a4 4 0 005.3-5.3l-2.4 2.4-2.3-.4-.4-2.3z"/>',
+    "carpet": '<rect x="3.5" y="5" width="13" height="14" rx="1"/><path d="M3.5 9h13M3.5 13h13M3.5 17h13"/><path d="M16.5 7.5c2.2 0 4 1.8 4 4s-1.8 4-4 4"/>',
+    "windows": '<rect x="4" y="3" width="16" height="18" rx="1.2"/><path d="M12 3v18M4 12h16"/><path d="M7 8.5l2-2M15 8.5l2-2"/>',
+    "turnover": '<path d="M6 21V4.5A1.5 1.5 0 017.5 3h9A1.5 1.5 0 0118 4.5V21"/><path d="M3 21h18"/><path d="M14.5 12.5h.01"/><path d="M10 8l2-2 2 2"/>',
+}
+
+
 def svc_cards(mapping):
     """mapping: service id -> audience-specific text (or None for generic)."""
     out = []
-    for n, (sid, text) in enumerate(mapping.items(), 1):
+    for sid, text in mapping.items():
         label, generic = SERVICE_INFO[sid]
         out.append(
-            f'<a class="scard" href="services.html#{sid}"><span class="scard__n">{n:02d}</span>'
+            f'<a class="scard" href="services.html#{sid}">'
+            f'<span class="scard__ico"><svg viewBox="0 0 24 24" aria-hidden="true">{SVC_ICONS[sid]}</svg></span>'
             f'<h3>{label}</h3><p>{text or generic}</p><span class="scard__go">View service <span class="arr">→</span></span></a>'
         )
     return "".join(out)
