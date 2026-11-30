@@ -281,7 +281,12 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 /* ---------- CTA ---------- */
 .cta{position:relative;color:var(--white);padding:var(--sec) 0;overflow:hidden;background:var(--navy-950)}
 .cta__bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(.5) blur(2px);transform:scale(1.05)}
-.cta__shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(2,22,40,.95),rgba(4,34,63,.75))}
+/* FormWise footer_overlay: image fades into the footer color from ~52% down, so CTA + footer read as one block */
+.cta__shade{position:absolute;inset:0;background:
+  linear-gradient(180deg,rgba(2,22,40,0) 45%,rgba(2,22,40,.85) 80%,var(--navy-950) 100%),
+  linear-gradient(90deg,rgba(2,22,40,.92),rgba(4,34,63,.6))}
+.cta{padding-bottom:calc(var(--sec) + 40px)}
+.ftr{margin-top:-1px}
 .cta__in{position:relative;display:grid;grid-template-columns:1fr 420px;gap:56px;align-items:center}
 .cta h2{font-size:clamp(40px,5vw,76px);letter-spacing:-.035em;line-height:.98;max-width:12ch}
 .cta__txt>p{color:rgba(255,255,255,.8);font-size:18px;margin-top:24px;max-width:46ch}
@@ -404,11 +409,8 @@ html:not(.js) .hero__spread::after{display:none}
 .proof__slide.is-on{opacity:1;transform:none;pointer-events:auto;transition-delay:.15s}
 .proof__prog{display:flex;gap:8px}
 .proof__prog i{flex:1;height:3px;background:var(--line);position:relative;overflow:hidden}
-.proof__prog i::after{content:"";position:absolute;inset:0;background:var(--grad-orange);transform:scaleX(0);transform-origin:left}
-.proof__prog i.done::after{transform:scaleX(1)}
-.proof__prog i.run::after{animation:prog var(--t,6s) linear forwards}
-.proof__quote:hover .proof__prog i.run::after{animation-play-state:paused}
-@keyframes prog{to{transform:scaleX(1)}}
+/* fill driven frame-by-frame from JS (single clock) */
+.proof__prog i>span{position:absolute;inset:0;background:var(--grad-orange);transform:scaleX(0);transform-origin:left;will-change:transform}
 
 /* numbers */
 .num{transition:transform .4s var(--quart)}
@@ -420,7 +422,6 @@ html:not(.js) .hero__spread::after{display:none}
   .js [data-fx],.js .ld,.hero__stats-in>div{opacity:1!important;transform:none!important}
   .js [data-fx="clip"]::after{display:none}
   .w>span,.js .hero__bg,.js [data-fx="clip"] img{transform:none!important}
-  .proof__prog i::after{transform:scaleX(1)}
 }
 
 /* =================== RESPONSIVE =================== */

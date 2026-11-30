@@ -172,30 +172,37 @@
     mq.append(clone);
   }
 
-  /* ---------- Testimonial slider (fade, autoplay w/ progress, pause on hover) ---------- */
+  /* ---------- Testimonial slider: ONE clock drives both the progress bar and the slide change ----------
+     (previously a CSS animation + a separate setTimeout drifted apart on hover / arrow clicks / touch) */
   const box = $('.proof__quote');
   if (box) {
     const slides = $$('.proof__slide', box);
-    const bars = $$('.proof__prog i', box);
+    const fills = $$('.proof__prog i', box).map(b => { const f = d.createElement('span'); b.append(f); return f; });
     const T = 6500;
-    let cur = 0, timer = null, left = T, t0 = 0;
+    let cur = 0, elapsed = 0, last = 0, onScreen = false, raf = 0;
+
+    const paint = () => fills.forEach((f, i) => {
+      f.style.transform = `scaleX(${i < cur ? 1 : i === cur ? Math.min(1, elapsed / T) : 0})`;
+    });
     const show = (n) => {
       cur = (n + slides.length) % slides.length;
+      elapsed = 0;
       slides.forEach((s, i) => { s.classList.toggle('is-on', i === cur); s.setAttribute('aria-hidden', i !== cur); });
-      bars.forEach((b, i) => {
-        b.classList.remove('run', 'done'); void b.offsetWidth;
-        if (i < cur) b.classList.add('done');
-        if (i === cur && !reduce) { b.style.setProperty('--t', `${T}ms`); b.classList.add('run'); }
-      });
-      left = T; play();
+      paint();
     };
-    const play = () => { if (reduce) return; clearTimeout(timer); t0 = Date.now(); timer = setTimeout(() => show(cur + 1), left); };
-    const pause = () => { clearTimeout(timer); left -= Date.now() - t0; };
-    $$('.proof__btn', box).forEach(b => b.addEventListener('click', () => show(cur + +b.dataset.dir)));
-    box.addEventListener('mouseenter', pause);
-    box.addEventListener('mouseleave', play);
-    // start when visible
-    const sio = new IntersectionObserver(([en]) => { if (en.isIntersecting) { show(0); sio.disconnect(); } }, { threshold: .4 });
-    sio.observe(box);
+    const tick = (now) => {
+      raf = 0;
+      if (!onScreen || d.hidden) { last = 0; return; }   // paused: resumes where it left off
+      if (last) elapsed += Math.min(now - last, 250);   // guard against big gaps (throttled frames)
+      last = now;
+      if (elapsed >= T) show(cur + 1); else paint();
+      raf = requestAnimationFrame(tick);
+    };
+    const run = () => { if (!reduce && !raf) { last = 0; raf = requestAnimationFrame(tick); } };
+
+    $$('.proof__btn', box).forEach(b => b.addEventListener('click', () => { show(cur + +b.dataset.dir); run(); }));
+    d.addEventListener('visibilitychange', () => { last = 0; run(); }); // resume without jumping after a tab switch
+    new IntersectionObserver(([en]) => { onScreen = en.isIntersecting; run(); }, { threshold: .3 }).observe(box);
+    show(0);
   }
 })();
