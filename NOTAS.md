@@ -20,6 +20,14 @@ Preview local: `omega-home` en `.claude/launch.json` → http://localhost:5250
 - Los FAQ de Medical Offices y Shopping Centres usan respuestas generales del Excel, porque el documento no trae preguntas específicas para esas industrias.
 - El formulario de Contact no tiene backend: abre el correo del visitante con el mensaje armado para info@omegamaintenance.ca. Para envío real hace falta un servicio (Formspree, Netlify Forms o el hosting final).
 
+## Blog
+- `blog.html` (listado con destacado, filtros por categoría y cuadrícula) + un artículo por post, con el mismo slug del sitio actual: office-cleaning-company, novel-coronavirus-2019-ncov-action-plan, neutral-cleaner-and-floor-maintenance, wet-floor-safety (.html).
+- Los 4 artículos son el texto original del cliente; solo se dividieron en párrafos y subtítulos y se corrigieron errores evidentes. Imágenes en assets/blog/.
+- Para agregar un artículo: sumar un dict en `blog.py` y correr `python build.py`.
+
+## About
+- Basado en el About del sitio actual ("Cleaning Service Professionals", rango de servicios, alianza con ARS y testimonios). Año y región según el cuestionario (2014, Ontario). Sin bios del equipo, como pide el cuestionario.
+
 ## Arquitectura SEO (Excel "V2 Rev - Site Architecture", Drive 1cqHW4v_…)
 - El Home apunta a "commercial cleaning services" (4,400/mes CA) y como apoyo a "janitorial services". Esas keywords están en title, meta, H1 y en el titular de Services.
 - Menú según la V2: Services · Industries Served · Service Areas · About · Contact. Careers y Privacy Policy van en el footer. "View Qualifications" sigue como CTA del header porque así lo pidió el cuestionario.
@@ -45,7 +53,8 @@ Preview local: `omega-home` en `.claude/launch.json` → http://localhost:5250
 - Equipo (Jimmy Valais, Alexander Christie): el cuestionario pide no poner bios por ahora.
 
 ## Pendientes / por validar con el cliente
-- Confirmar que siguen vigentes las certificaciones Avetta/ComplyWorks/BROWZ/ISN, la alianza con ARS y la limpieza de ventanas en edificios altos (todo viene del sitio actual).
+- Certificaciones Avetta/ComplyWorks/BROWZ/ISN: CONFIRMADAS vigentes por el cliente (2026-11-30).
+- Por confirmar: alianza con ARS y limpieza de ventanas high-rise (vienen del sitio actual).
 - Relief superintendent: el FAQ dice "solo para clientes preferentes". En la web se puso "available for preferred clients"; confirmar si quieren mostrarlo.
 - Shopping Centres no tiene keyword en el Excel (N/A).
 - **Año de fundación**: el cuestionario dice 2014, el sitio actual dice "Since 1998". Se usó 2014.

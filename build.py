@@ -13,6 +13,7 @@ import re
 from html import escape
 from pathlib import Path
 
+from blog import POSTS
 from content import AREA_PAGES, INDUSTRY_PAGES, SERVICE_INFO
 
 ROOT = Path(__file__).parent
@@ -91,6 +92,7 @@ def header(current):
         dd("industries", "Industries Served", "industries.html", IND_LINKS, current, 2, "All industries"),
         dd("areas", "Service Areas", "service-areas.html", AREA_LINKS, current, 1, "All service areas"),
         top("about", "About", "about.html"),
+        top("blog", "Blog", "blog.html"),
         top("contact", "Contact", "contact.html"),
     ])
     mnav = "".join([
@@ -98,6 +100,7 @@ def header(current):
         mgroup("Industries Served", "industries.html", IND_LINKS),
         mgroup("Service Areas", "service-areas.html", AREA_LINKS),
         '<div class="mnav__group"><div class="mnav__row"><a href="about.html">About</a></div></div>',
+        '<div class="mnav__group"><div class="mnav__row"><a href="blog.html">Blog</a></div></div>',
         '<div class="mnav__group"><div class="mnav__row"><a href="contact.html">Contact</a></div></div>',
     ])
     return f"""<a class="skip" href="#main">Skip to content</a>
@@ -178,7 +181,7 @@ def footer():
       {col("Service Areas", "service-areas.html", AREA_LINKS)}
       <div class="ftr__col">
         <h4>Company</h4>
-        <a href="about.html">About Omega</a><a href="index.html#qualifications">Qualifications</a><a href="about.html#careers">Careers</a><a href="contact.html">Contact</a><a href="#">Privacy Policy</a>
+        <a href="about.html">About Omega</a><a href="index.html#qualifications">Qualifications</a><a href="about.html#careers">Careers</a><a href="blog.html">Blog</a><a href="contact.html">Contact</a><a href="#">Privacy Policy</a>
       </div>
     </div>
     <div class="ftr__bars" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -392,12 +395,172 @@ def area_page(p):
     return {"title": p["title"], "description": p["description"], "nav": "areas", "body": "inner"}, body
 
 
+# ---------------------------------------------------------------------------
+# Blog: listing page + single post template (posts live in blog.py)
+# ---------------------------------------------------------------------------
+import datetime as _dt
+import math as _math
+from urllib.parse import quote as _quote
+
+MONTHS = "January February March April May June July August September October November December".split()
+SITE_URL = "https://diegoichiha.github.io/omega/"
+
+
+def nice_date(iso):
+    d = _dt.date.fromisoformat(iso)
+    return f"{MONTHS[d.month - 1]} {d.day}, {d.year}"
+
+
+def read_min(html):
+    words = len(re.sub(r"<[^>]+>", " ", html).split())
+    return max(1, _math.ceil(words / 200))
+
+
+def slugify(t):
+    t = re.sub(r"&amp;|&[a-z]+;", "", t.lower())
+    return re.sub(r"[^a-z0-9]+", "-", re.sub(r"<[^>]+>", "", t)).strip("-")
+
+
+def with_ids(html):
+    """Give every <h2> an id so the table of contents can link to it."""
+    return re.sub(r"<h2>(.*?)</h2>", lambda m: f'<h2 id="{slugify(m.group(1))}">{m.group(1)}</h2>', html)
+
+
+def toc(html):
+    return [(slugify(h), h) for h in re.findall(r"<h2>(.*?)</h2>", html)]
+
+
+def post_url(p):
+    return f'{p["slug"]}.html'
+
+
+def post_meta(p):
+    return f'<span class="bcard__meta"><em>{p["category"]}</em>{nice_date(p["date"])} · {read_min(p["body"])} min read</span>'
+
+
+def bcard(p):
+    return (
+        f'<a class="bcard" href="{post_url(p)}" data-cat="{slugify(p["category"])}">'
+        f'<span class="bcard__media"><img src="{p["img"]}" alt="" loading="lazy" data-par></span>'
+        f'<span class="bcard__body">{post_meta(p)}'
+        f'<b>{p["title"]}</b><span class="bcard__ex">{p["excerpt"]}</span>'
+        f'<span class="bcard__go">Read article <span class="arr">→</span></span></span></a>'
+    )
+
+
+def share_links(p):
+    url = SITE_URL + post_url(p)
+    u = _quote(url, safe="")
+    title = _quote(p["title"].replace("&amp;", "&"))
+    return (
+        f'<a href="https://www.linkedin.com/sharing/share-offsite/?url={u}" target="_blank" rel="noopener" aria-label="Share on LinkedIn">'
+        '<svg viewBox="0 0 24 24"><path d="M4.5 3a2 2 0 110 4 2 2 0 010-4zM3 9h3v12H3zM9 9h3v1.7c.5-.9 1.7-2 3.6-2 3.4 0 4.4 2.1 4.4 5.3V21h-3v-6.2c0-1.6-.3-3-2.1-3-1.9 0-2.9 1.1-2.9 3.1V21H9z"/></svg></a>'
+        f'<a href="https://www.facebook.com/sharer/sharer.php?u={u}" target="_blank" rel="noopener" aria-label="Share on Facebook">'
+        '<svg viewBox="0 0 24 24"><path d="M14 8V6.3c0-.8.2-1.3 1.4-1.3H17V2h-2.6C11.4 2 10.5 3.6 10.5 6v2H8v3h2.5v11H14V11h2.6l.4-3z"/></svg></a>'
+        f'<a href="mailto:?subject={title}&amp;body={u}" aria-label="Share by email">'
+        '<svg viewBox="0 0 24 24" class="stroke"><path d="M3 5h18v14H3z"/><path d="M3.5 6l8.5 6 8.5-6"/></svg></a>'
+        f'<button class="copylink" type="button" data-url="{url}" aria-label="Copy link">'
+        '<svg viewBox="0 0 24 24" class="stroke"><path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1"/></svg></button>'
+    )
+
+
+def blog_index():
+    posts = sorted(POSTS, key=lambda p: p["date"], reverse=True)
+    feat = posts[0]
+    cats = sorted({p["category"] for p in posts})
+    chips = '<button class="bfilter is-on" type="button" data-f="all">All articles</button>' + "".join(
+        f'<button class="bfilter" type="button" data-f="{slugify(c)}">{c}</button>' for c in cats)
+    aside = [(post_url(p), p["title"] if len(p["title"]) < 44 else p["title"][:41] + "…",
+              nice_date(p["date"]).split()[-1]) for p in posts]
+    body = phero("assets/img/hero-towers.jpg", "", [(None, "Blog")],
+                 "Insights for cleaner, safer buildings",
+                 "Practical guidance from Omega's team on janitorial procedures, floor care, health and safety, and getting more from your cleaning contractor.",
+                 "Latest articles", aside)
+    body += f"""
+<section class="blog">
+  <div class="wrap">
+    <a class="bfeat" href="{post_url(feat)}" data-up>
+      <span class="bfeat__media"><img src="{feat["img"]}" alt="" data-par></span>
+      <span class="bfeat__body">
+        <span class="bfeat__k">Featured article</span>
+        {post_meta(feat)}
+        <b>{feat["title"]}</b>
+        <span class="bfeat__ex">{feat["excerpt"]}</span>
+        <span class="btn btn--dark">Read article <span class="arr">→</span></span>
+      </span>
+    </a>
+    <div class="bbar" data-up><p class="eyebrow">All articles</p><div class="bfilters" role="group" aria-label="Filter articles">{chips}</div></div>
+    <div class="bgrid" data-f="all" data-stagger>{"".join(bcard(p).replace('class="bcard"', 'class="bcard is-feat"', 1) if p is feat else bcard(p) for p in posts)}</div>
+  </div>
+</section>"""
+    return {"title": "Blog | Commercial Cleaning Insights | Omega Superior Maintenance",
+            "description": "Articles from Omega Superior Maintenance on office cleaning, floor care, wet floor safety and health & safety in condominiums and commercial buildings.",
+            "nav": "blog", "body": "inner"}, body
+
+
+def blog_post(p):
+    others = [x for x in sorted(POSTS, key=lambda x: x["date"], reverse=True) if x["slug"] != p["slug"]][:3]
+    html = with_ids(p["body"].strip())
+    t = toc(p["body"])
+    toc_html = "".join(f'<li><a href="#{i}">{h}</a></li>' for i, h in t)
+    share = share_links(p)
+    toc_box = f'<div class="post__toc"><p>In this article</p><ol>{toc_html}</ol></div>' if t else ""
+    body = f"""<div class="readbar" aria-hidden="true"><i></i></div>
+<section class="phero phero--post">
+  <img class="phero__bg" src="{p["img"]}" alt="" fetchpriority="high">
+  <div class="phero__shade"></div>
+  <div class="phero__in wrap">
+    <div>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><i></i><a href="blog.html">Blog</a><i></i><span>{p["category"]}</span></nav>
+      <h1>{p["title"]}</h1>
+      <p class="phero__lead post-meta"><span>{nice_date(p["date"])}</span><span>{read_min(p["body"])} min read</span><span>{p["category"]}</span></p>
+    </div>
+  </div>
+</section>
+<section class="post">
+  <div class="wrap post__in">
+    <article class="prose">
+      <figure class="prose__fig" data-clip><img src="{p["img"]}" alt="{p["title"]}" loading="lazy"></figure>
+      {html}
+      <div class="post__end">
+        <a href="blog.html" class="link"><span class="arr">←</span> Back to all articles</a>
+        <div class="share"><span>Share</span>{share}</div>
+      </div>
+    </article>
+    <aside class="post__side">
+      {toc_box}
+      <div class="post__share"><p>Share this article</p><div class="share">{share}</div></div>
+      <div class="post__cta">
+        <p class="eyebrow eyebrow--light">Omega Superior Maintenance</p>
+        <b>Looking for a cleaning partner that does it right?</b>
+        <a href="contact.html" class="btn btn--accent btn--sm">Request a quote <span class="arr">→</span></a>
+      </div>
+    </aside>
+  </div>
+</section>
+<section class="related related--blog">
+  <div class="wrap">
+    <div class="related__head" data-up><p class="eyebrow">Keep reading</p><a class="link" href="blog.html">All articles <span class="arr">→</span></a></div>
+    <div class="bgrid" data-stagger>{"".join(bcard(x) for x in others)}</div>
+  </div>
+</section>"""
+    return {"title": f'{p["title"]} | Omega Superior Maintenance Blog', "description": p["description"],
+            "nav": "blog", "body": "inner post-page"}, body
+
+
 def main():
     built = []
     for p in INDUSTRY_PAGES:
         meta, body = industry_page(p)
         (ROOT / p["file"]).write_text(page(meta, body), encoding="utf-8", newline="\n")
         built.append(p["file"])
+    meta, body = blog_index()
+    (ROOT / "blog.html").write_text(page(meta, body), encoding="utf-8", newline="\n")
+    built.append("blog.html")
+    for p in POSTS:
+        meta, body = blog_post(p)
+        (ROOT / post_url(p)).write_text(page(meta, body), encoding="utf-8", newline="\n")
+        built.append(post_url(p))
     for p in AREA_PAGES:
         meta, body = area_page(p)
         (ROOT / p["file"]).write_text(page(meta, body), encoding="utf-8", newline="\n")

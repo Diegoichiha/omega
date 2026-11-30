@@ -119,9 +119,12 @@
     const io = new IntersectionObserver(entries => entries.forEach(en => {
       if (!en.isIntersecting) return;
       en.target.classList.add('in');
+      const dl = parseInt(en.target.style.getPropertyValue('--d')) || 0;
       if (en.target.dataset.fx === 'clip') {
-        const dl = parseInt(en.target.style.getPropertyValue('--d')) || 0;
         setTimeout(() => en.target.classList.add('done'), 1900 + dl);
+      } else {
+        // once the entrance is over, hand control back to the element's own hover/transition styles
+        setTimeout(() => { en.target.removeAttribute('data-fx'); en.target.classList.remove('in'); }, 1000 + dl);
       }
       $$('[data-count]', en.target).forEach(count);
       io.unobserve(en.target);
@@ -241,6 +244,43 @@
     window.addEventListener('resize', req);
     upd();
   }
+
+  /* ---------- Blog: category filter ---------- */
+  const filters = $$('.bfilter');
+  if (filters.length) {
+    filters.forEach(b => b.addEventListener('click', () => {
+      filters.forEach(x => x.classList.toggle('is-on', x === b));
+      const f = b.dataset.f;
+      const grid = $('.blog .bgrid'); if (grid) grid.dataset.f = f;
+      $$('.bgrid .bcard').forEach(c => c.classList.toggle('is-hidden', f !== 'all' && c.dataset.cat !== f));
+    }));
+  }
+
+  /* ---------- Blog post: reading progress, active TOC, copy link ---------- */
+  const article = $('.prose');
+  const bar = $('.readbar');
+  if (article && bar) {
+    const heads = $$('h2[id]', article);
+    const tocLinks = $$('.post__toc a');
+    let t2 = false;
+    const onRead = () => {
+      t2 = false;
+      const r = article.getBoundingClientRect();
+      const total = r.height - window.innerHeight * .6;
+      const p = Math.min(1, Math.max(0, -r.top / (total > 0 ? total : 1)));
+      bar.style.setProperty('--rp', p.toFixed(3));
+      let cur = null;
+      heads.forEach(h => { if (h.getBoundingClientRect().top < 160) cur = h.id; });
+      tocLinks.forEach(a => a.classList.toggle('is-on', a.getAttribute('href') === '#' + cur));
+    };
+    window.addEventListener('scroll', () => { if (!t2) { t2 = true; requestAnimationFrame(onRead); } }, { passive: true });
+    onRead();
+  }
+  $$('.copylink').forEach(b => b.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(b.dataset.url); } catch (e) { /* clipboard blocked: still give feedback */ }
+    b.classList.add('is-copied'); b.setAttribute('aria-label', 'Link copied');
+    setTimeout(() => { b.classList.remove('is-copied'); b.setAttribute('aria-label', 'Copy link'); }, 1800);
+  }));
 
   /* ---------- Deep links from submenus (page.html#section): land on the section reliably ---------- */
   const toHash = () => {
