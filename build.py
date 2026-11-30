@@ -305,6 +305,21 @@ def split(kicker, h, statement, paras):
 </section>"""
 
 
+ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>'
+
+
+def rcard(x):
+    """Premium industry card: parallax photo, glass tag, reveal blurb, arrow button, brand bar."""
+    return (
+        f'<a class="rcard" href="{x["file"]}">'
+        f'<span class="rcard__media"><img src="{x["img"]}" alt="" loading="lazy" data-par></span>'
+        f'<span class="rcard__tag">{x["kicker"]}</span>'
+        f'<span class="rcard__go">{ARROW}</span>'
+        f'<span class="rcard__body"><b>{x["label"]}</b><span class="rcard__more"><span>{x["blurb"]}</span></span></span>'
+        f'<i class="rcard__bar" aria-hidden="true"></i></a>'
+    )
+
+
 def industry_page(p):
     others = [x for x in INDUSTRY_PAGES if x["id"] != p["id"]]
     body = phero(
@@ -335,7 +350,7 @@ def industry_page(p):
 <section class="related">
   <div class="wrap">
     <div class="related__head" data-up><p class="eyebrow">Other industries we serve</p><a class="link" href="industries.html">All industries <span class="arr">→</span></a></div>
-    <div class="related__grid" data-stagger>{"".join(f'<a class="rcard" href="{x["file"]}"><img src="{x["img"]}" alt="" loading="lazy"><span><small>{x["kicker"]}</small><b>{x["label"]}</b></span></a>' for x in others)}</div>
+    <div class="related__grid" data-stagger>{"".join(rcard(x) for x in others)}</div>
   </div>
 </section>"""
     return {"title": p["title"], "description": p["description"], "nav": "industries", "body": "inner"}, body
@@ -365,7 +380,7 @@ def area_page(p):
 <section class="related">
   <div class="wrap">
     <div class="related__head" data-up><p class="eyebrow">Industries we serve in {p["city"]}</p><a class="link" href="industries.html">All industries <span class="arr">→</span></a></div>
-    <div class="related__grid" data-stagger>{"".join(f'<a class="rcard" href="{ind[i]["file"]}"><img src="{ind[i]["img"]}" alt="" loading="lazy"><span><small>{ind[i]["kicker"]}</small><b>{ind[i]["label"]}</b></span></a>' for i in p["industries"])}</div>
+    <div class="related__grid" data-stagger>{"".join(rcard(ind[i]) for i in p["industries"])}</div>
   </div>
 </section>
 <section class="nearby">

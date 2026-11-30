@@ -222,6 +222,26 @@
     show(0);
   }
 
+  /* ---------- In-frame parallax for card photos ([data-par]) ---------- */
+  const par = $$('img[data-par]');
+  if (par.length && !reduce) {
+    let ticking = false;
+    const upd = () => {
+      ticking = false;
+      const vh = window.innerHeight;
+      par.forEach(img => {
+        const r = img.parentElement.getBoundingClientRect();
+        if (r.bottom < -100 || r.top > vh + 100) return;
+        const p = (r.top + r.height / 2 - vh / 2) / vh;          // -1 … 1 across the viewport
+        img.style.setProperty('--py', `${(-p * 36).toFixed(1)}px`);
+      });
+    };
+    const req = () => { if (!ticking) { ticking = true; requestAnimationFrame(upd); } };
+    window.addEventListener('scroll', req, { passive: true });
+    window.addEventListener('resize', req);
+    upd();
+  }
+
   /* ---------- Deep links from submenus (page.html#section): land on the section reliably ---------- */
   const toHash = () => {
     const id = decodeURIComponent(location.hash.slice(1));

@@ -23,7 +23,7 @@ FAQ_COMMON = [
 
 INDUSTRY_PAGES = [
     {
-        "id": "condominiums", "file": "condo-cleaning-services.html", "label": "Condominiums",
+        "id": "condominiums", "blurb": "Cleaning and superintendents for condo corporations.", "file": "condo-cleaning-services.html", "label": "Condominiums",
         "kicker": "Multi-residential", "img": "assets/img/sector-residential.jpg", "alt": "Condominium tower",
         "title": "Condo Cleaning Services in Toronto &amp; the GTA | Omega Superior Maintenance",
         "description": "Condo cleaning services and condominium superintendent services for condominium corporations and property managers across Toronto, the GTA and Southern Ontario.",
@@ -53,7 +53,7 @@ INDUSTRY_PAGES = [
         ],
     },
     {
-        "id": "apartments", "file": "apartment-building-cleaning.html", "label": "Apartment Buildings",
+        "id": "apartments", "blurb": "Building janitors, turnover and full coverage for rentals.", "file": "apartment-building-cleaning.html", "label": "Apartment Buildings",
         "kicker": "Multi-residential", "img": "assets/img/sector-apartments.jpg", "alt": "Apartment building facade",
         "title": "Apartment Building Cleaning Services in Toronto &amp; the GTA | Omega Superior Maintenance",
         "description": "Apartment building cleaning services, building janitors, turnover cleaning and superintendents for rental buildings and REIT portfolios across Toronto, the GTA and Southern Ontario.",
@@ -80,7 +80,7 @@ INDUSTRY_PAGES = [
         ],
     },
     {
-        "id": "commercial", "file": "office-cleaning-services.html", "label": "Commercial &amp; Office Buildings",
+        "id": "commercial", "blurb": "After-hours office cleaning tenants notice every morning.", "file": "office-cleaning-services.html", "label": "Commercial &amp; Office Buildings",
         "kicker": "Commercial", "img": "assets/img/sector-commercial.jpg", "alt": "Open-plan office floor",
         "title": "Office Cleaning Services in Toronto &amp; the GTA | Commercial Office Cleaning | Omega",
         "description": "Office cleaning services and commercial office cleaning for office towers and commercial buildings across Toronto, the GTA and Southern Ontario, with background-checked staff as required.",
@@ -106,7 +106,7 @@ INDUSTRY_PAGES = [
         ],
     },
     {
-        "id": "industrial", "file": "industrial-facility-cleaning.html", "label": "Industrial Facilities &amp; Warehouses",
+        "id": "industrial", "blurb": "Heavy-duty cleaning scheduled around your shifts.", "file": "industrial-facility-cleaning.html", "label": "Industrial Facilities &amp; Warehouses",
         "kicker": "Industrial", "img": "assets/img/sector-industrial.jpg", "alt": "Warehouse interior with racking",
         "title": "Industrial Facility Cleaning &amp; Warehouse Cleaning Services | Omega Superior Maintenance",
         "description": "Industrial facility cleaning and warehouse cleaning services for plants, warehouses and distribution centres across Toronto, the GTA, Hamilton and Southern Ontario.",
@@ -130,7 +130,7 @@ INDUSTRY_PAGES = [
         ],
     },
     {
-        "id": "medical", "file": "medical-office-cleaning.html", "label": "Medical Offices",
+        "id": "medical", "blurb": "Documented procedures and WHMIS-trained staff.", "file": "medical-office-cleaning.html", "label": "Medical Offices",
         "kicker": "Healthcare", "img": "assets/img/sector-medical.jpg", "alt": "Medical clinic reception",
         "title": "Medical Office Cleaning Services in Toronto &amp; the GTA | Omega Superior Maintenance",
         "description": "Medical office cleaning services for clinics and healthcare suites across Toronto and the GTA, with documented procedures, controlled chemical dilution and WHMIS-trained staff.",
@@ -150,7 +150,7 @@ INDUSTRY_PAGES = [
         "faq": FAQ_COMMON,
     },
     {
-        "id": "retail", "file": "shopping-centre-cleaning.html", "label": "Shopping Centres",
+        "id": "retail", "blurb": "Food courts, washrooms, glass and entrances, all day.", "file": "shopping-centre-cleaning.html", "label": "Shopping Centres",
         "kicker": "Retail", "img": "assets/img/sector-retail.jpg", "alt": "Shopping centre interior",
         "title": "Shopping Centre &amp; Mall Cleaning Services | Omega Superior Maintenance",
         "description": "Mall and shopping centre cleaning services for food courts, washrooms, entrances, glass and parking areas across Toronto, the GTA and Southern Ontario.",
