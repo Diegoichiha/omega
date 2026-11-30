@@ -13,6 +13,8 @@ import re
 from html import escape
 from pathlib import Path
 
+from content import AREA_PAGES, INDUSTRY_PAGES, SERVICE_INFO
+
 ROOT = Path(__file__).parent
 PAGES = ROOT / "src" / "pages"
 
@@ -45,13 +47,20 @@ AREAS = [
     ("london", "London", "Southwestern Ontario"),
 ]
 
+IND_FILE = {p["id"]: p["file"] for p in INDUSTRY_PAGES}
+AREA_FILE = {p["id"]: p["file"] for p in AREA_PAGES}
+# (href, label, sub) used by menus, submenus and footer
+SVC_LINKS = [(f"services.html#{i}", l, s) for i, l, s in SERVICES]
+IND_LINKS = [(IND_FILE[i], l, s) for i, l, s in INDUSTRIES]
+AREA_LINKS = [(AREA_FILE[i], l, s) for i, l, s in AREAS]
+
 CHEV = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5"/></svg>'
 
 
-def dd(key, label, href, items, page, current, cols=1, foot=""):
+def dd(key, label, href, items, current, cols=1, foot=""):
     """Desktop nav item with dropdown panel."""
     links = "".join(
-        f'<a href="{page}#{i}"><b>{l}</b><span>{s}</span></a>' for i, l, s in items
+        f'<a href="{h}"><b>{l}</b><span>{s}</span></a>' for h, l, s in items
     )
     cur = ' aria-current="page"' if current == key else ""
     return (
@@ -63,8 +72,8 @@ def dd(key, label, href, items, page, current, cols=1, foot=""):
     )
 
 
-def mgroup(label, href, items, page):
-    links = "".join(f'<a href="{page}#{i}">{l}</a>' for i, l, _ in items)
+def mgroup(label, href, items):
+    links = "".join(f'<a href="{h}">{l}</a>' for h, l, _ in items)
     return (
         f'<div class="mnav__group"><div class="mnav__row"><a href="{href}">{label}</a>'
         f'<button class="mnav__toggle" aria-expanded="false" aria-label="Show {label} pages">{CHEV}</button></div>'
@@ -78,16 +87,16 @@ def header(current):
         return f'<a class="nav__link" href="{href}"{cur}>{label}</a>'
 
     nav = "".join([
-        dd("services", "Services", "services.html", SERVICES, "services.html", current, 1, "All services"),
-        dd("industries", "Industries Served", "industries.html", INDUSTRIES, "industries.html", current, 2, "All industries"),
-        dd("areas", "Service Areas", "service-areas.html", AREAS, "service-areas.html", current, 1, "All service areas"),
+        dd("services", "Services", "services.html", SVC_LINKS, current, 1, "All services"),
+        dd("industries", "Industries Served", "industries.html", IND_LINKS, current, 2, "All industries"),
+        dd("areas", "Service Areas", "service-areas.html", AREA_LINKS, current, 1, "All service areas"),
         top("about", "About", "about.html"),
         top("contact", "Contact", "contact.html"),
     ])
     mnav = "".join([
-        mgroup("Services", "services.html", SERVICES, "services.html"),
-        mgroup("Industries Served", "industries.html", INDUSTRIES, "industries.html"),
-        mgroup("Service Areas", "service-areas.html", AREAS, "service-areas.html"),
+        mgroup("Services", "services.html", SVC_LINKS),
+        mgroup("Industries Served", "industries.html", IND_LINKS),
+        mgroup("Service Areas", "service-areas.html", AREA_LINKS),
         '<div class="mnav__group"><div class="mnav__row"><a href="about.html">About</a></div></div>',
         '<div class="mnav__group"><div class="mnav__row"><a href="contact.html">Contact</a></div></div>',
     ])
@@ -147,9 +156,9 @@ def cta():
 
 
 def footer():
-    col = lambda title, href, items, page: (
+    col = lambda title, href, items: (
         f'<div class="ftr__col"><h4><a href="{href}">{title}</a></h4>'
-        + "".join(f'<a href="{page}#{i}">{l}</a>' for i, l, _ in items) + "</div>"
+        + "".join(f'<a href="{h}">{l}</a>' for h, l, _ in items) + "</div>"
     )
     return f"""
 <footer class="ftr">
@@ -164,9 +173,9 @@ def footer():
           <li><a href="https://www.instagram.com/omegasuperiormaintenance/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M7.5 2h9A5.5 5.5 0 0122 7.5v9a5.5 5.5 0 01-5.5 5.5h-9A5.5 5.5 0 012 16.5v-9A5.5 5.5 0 017.5 2zm0 2A3.5 3.5 0 004 7.5v9A3.5 3.5 0 007.5 20h9a3.5 3.5 0 003.5-3.5v-9A3.5 3.5 0 0016.5 4zM12 7a5 5 0 110 10 5 5 0 010-10zm0 2a3 3 0 100 6 3 3 0 000-6zm5.3-3.3a1.2 1.2 0 110 2.4 1.2 1.2 0 010-2.4z"/></svg></a></li>
         </ul>
       </div>
-      {col("Services", "services.html", SERVICES, "services.html")}
-      {col("Industries Served", "industries.html", INDUSTRIES, "industries.html")}
-      {col("Service Areas", "service-areas.html", AREAS, "service-areas.html")}
+      {col("Services", "services.html", SVC_LINKS)}
+      {col("Industries Served", "industries.html", IND_LINKS)}
+      {col("Service Areas", "service-areas.html", AREA_LINKS)}
       <div class="ftr__col">
         <h4>Company</h4>
         <a href="about.html">About Omega</a><a href="index.html#qualifications">Qualifications</a><a href="about.html#careers">Careers</a><a href="contact.html">Contact</a><a href="#">Privacy Policy</a>
@@ -211,8 +220,161 @@ def page(meta, body):
 """
 
 
+# ---------------------------------------------------------------------------
+# Detail-page templates (one page per industry and per service area)
+# ---------------------------------------------------------------------------
+def faq_html(items):
+    return "".join(
+        f'<div class="faq__item"><button class="faq__q" aria-expanded="false">{q}<i></i></button>'
+        f'<div class="faq__a"><div><p>{a}</p></div></div></div>'
+        for q, a in items
+    )
+
+
+def svc_cards(mapping):
+    """mapping: service id -> audience-specific text (or None for generic)."""
+    out = []
+    for n, (sid, text) in enumerate(mapping.items(), 1):
+        label, generic = SERVICE_INFO[sid]
+        out.append(
+            f'<a class="scard" href="services.html#{sid}"><span class="scard__n">{n:02d}</span>'
+            f'<h3>{label}</h3><p>{text or generic}</p><span class="scard__go">View service <span class="arr">→</span></span></a>'
+        )
+    return "".join(out)
+
+
+def proof_strip():
+    return """
+<section class="band band--text" aria-label="Why Omega">
+  <div class="wrap band__in" data-stagger>
+    <div><b>Area supervisors</b><span>Each with a portfolio of buildings, visiting every site</span></div>
+    <div><b>Audit reports</b><span>Formal audits with photos and scores</span></div>
+    <div><b>WHMIS trained</b><span>Plus on-site training on equipment and chemicals</span></div>
+    <div><b>24/7/365</b><span>Field teams around the clock</span></div>
+  </div>
+</section>"""
+
+
+def phero(img, alt, crumbs, h1, lead, aside_title, aside_items, video=None):
+    bg = (f'<img class="phero__bg" src="{img}" alt="" fetchpriority="high">' if not video else
+          f'<video class="phero__bg" autoplay muted loop playsinline preload="metadata" poster="{img}" aria-hidden="true"><source src="{video}" type="video/mp4"></video>')
+    crumb = '<a href="index.html">Home</a>' + "".join(
+        f'<i></i><a href="{h}">{l}</a>' if h else f'<i></i><span>{l}</span>' for h, l in crumbs)
+    aside = "".join(f'<li><a href="{h}">{l}</a><b>{b}</b></li>' for h, l, b in aside_items)
+    return f"""<section class="phero">
+  {bg}
+  <div class="phero__shade"></div>
+  <div class="phero__in wrap">
+    <div>
+      <nav class="crumbs" aria-label="Breadcrumb">{crumb}</nav>
+      <h1>{h1}</h1>
+      <p class="phero__lead">{lead}</p>
+      <div class="phero__btns">
+        <a href="contact.html" class="btn btn--accent">Request a Quote <span class="arr">→</span></a>
+        <a href="tel:{TEL}" class="btn btn--ghost">Call {PHONE}</a>
+      </div>
+    </div>
+    <aside class="phero__aside" aria-label="{aside_title}">
+      <p>{aside_title}</p>
+      <ul>{aside}</ul>
+    </aside>
+  </div>
+</section>"""
+
+
+def split(kicker, h, statement, paras):
+    ps = "".join(f"<p>{p}</p>" for p in paras)
+    return f"""
+<section class="split">
+  <div class="wrap split__in">
+    <div data-up><p class="eyebrow">{kicker}</p><h2>{h}</h2></div>
+    <div class="split__body" data-up><p class="statement">{statement}</p>{ps}</div>
+  </div>
+</section>"""
+
+
+def industry_page(p):
+    others = [x for x in INDUSTRY_PAGES if x["id"] != p["id"]]
+    body = phero(
+        p["img"], p["alt"], [("industries.html", "Industries Served"), (None, p["label"])],
+        p["h1"], p["lead"], "Services for this industry",
+        [(f"services.html#{sid}", SERVICE_INFO[sid][0], f"{n:02d}") for n, sid in enumerate(p["services"], 1)],
+    )
+    body += split(p["kicker"], p["intro_h"], p["intro_statement"], p["intro"])
+    body += f"""
+<section class="scards-sec">
+  <div class="wrap">
+    <div class="sec-head sec-head--split"><p class="eyebrow">Services</p><h2>Services we provide for {p["label"].lower() if p["id"] not in ("commercial",) else "commercial &amp; office buildings"}</h2></div>
+    <div class="scards" data-stagger>{svc_cards(p["services"])}</div>
+  </div>
+</section>"""
+    body += proof_strip()
+    body += f"""
+<section class="faq-sec">
+  <div class="wrap faq-sec__in">
+    <div class="faq-sec__lead" data-up>
+      <p class="eyebrow">FAQ</p>
+      <h2>{p["label"]}: common questions</h2>
+      <p>More questions? Email <a class="link" href="mailto:{EMAIL}">{EMAIL}</a></p>
+    </div>
+    <div class="faq" data-up>{faq_html(p["faq"])}</div>
+  </div>
+</section>
+<section class="related">
+  <div class="wrap">
+    <div class="related__head" data-up><p class="eyebrow">Other industries we serve</p><a class="link" href="industries.html">All industries <span class="arr">→</span></a></div>
+    <div class="related__grid" data-stagger>{"".join(f'<a class="rcard" href="{x["file"]}"><img src="{x["img"]}" alt="" loading="lazy"><span><small>{x["kicker"]}</small><b>{x["label"]}</b></span></a>' for x in others)}</div>
+  </div>
+</section>"""
+    return {"title": p["title"], "description": p["description"], "nav": "industries", "body": "inner"}, body
+
+
+def area_page(p):
+    ind = {x["id"]: x for x in INDUSTRY_PAGES}
+    near = {x["id"]: x for x in AREA_PAGES}
+    body = phero(
+        p["img"], p["alt"], [("service-areas.html", "Service Areas"), (None, p["label"])],
+        p["h1"], p["lead"], f"Omega in {p['city']}",
+        [("service-areas.html", "Region", p["region"].split(" · ")[0]),
+         ("contact.html", "From head office", p["distance"].replace(" from head office", "")),
+         ("services.html", "Services available", "6"),
+         ("industries.html", "Industries served", str(len(p["industries"])))],
+    )
+    body += split(p["region"], p["intro_h"], p["intro_statement"], p["intro"])
+    body += f"""
+<section class="scards-sec">
+  <div class="wrap">
+    <div class="sec-head sec-head--split"><p class="eyebrow">Services in {p["city"]}</p><h2>Commercial cleaning and janitorial services available in {p["city"]}</h2></div>
+    <div class="scards" data-stagger>{svc_cards({k: None for k in SERVICE_INFO})}</div>
+  </div>
+</section>"""
+    body += proof_strip()
+    body += f"""
+<section class="related">
+  <div class="wrap">
+    <div class="related__head" data-up><p class="eyebrow">Industries we serve in {p["city"]}</p><a class="link" href="industries.html">All industries <span class="arr">→</span></a></div>
+    <div class="related__grid" data-stagger>{"".join(f'<a class="rcard" href="{ind[i]["file"]}"><img src="{ind[i]["img"]}" alt="" loading="lazy"><span><small>{ind[i]["kicker"]}</small><b>{ind[i]["label"]}</b></span></a>' for i in p["industries"])}</div>
+  </div>
+</section>
+<section class="nearby">
+  <div class="wrap">
+    <p class="eyebrow">Nearby service areas</p>
+    <ul class="areas__list" data-stagger>{"".join(f'<li><a href="{near[n]["file"]}"><span class="areas__n">{near[n]["region"].split(" · ")[0]}</span><b>{near[n]["label"]}</b><em>{near[n]["distance"]}</em><span class="arr">→</span></a></li>' for n in p["nearby"])}</ul>
+  </div>
+</section>"""
+    return {"title": p["title"], "description": p["description"], "nav": "areas", "body": "inner"}, body
+
+
 def main():
     built = []
+    for p in INDUSTRY_PAGES:
+        meta, body = industry_page(p)
+        (ROOT / p["file"]).write_text(page(meta, body), encoding="utf-8", newline="\n")
+        built.append(p["file"])
+    for p in AREA_PAGES:
+        meta, body = area_page(p)
+        (ROOT / p["file"]).write_text(page(meta, body), encoding="utf-8", newline="\n")
+        built.append(p["file"])
     for src in sorted(PAGES.glob("*.html")):
         raw = src.read_text(encoding="utf-8")
         m = re.match(r"\s*<!--(\{.*?\})-->", raw, re.S)

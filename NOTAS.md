@@ -13,7 +13,11 @@ Preview local: `omega-home` en `.claude/launch.json` → http://localhost:5250
 - Cada página vive en `src/pages/*.html` (empieza con un JSON de title/description/nav). Para regenerar: `python build.py`, que escribe los `.html` en la raíz.
 - **No editar los `.html` de la raíz a mano**: se sobrescriben. El header (menú + submenús), el CTA y el footer están en `build.py`, junto con las listas SERVICES, INDUSTRIES y AREAS.
 - Páginas: index (Home), services, industries, about (incluye #credentials y #careers), service-areas y contact.
-- Los submenús enlazan a secciones con ancla (`industries.html#medical`, etc.). Si más adelante cada industria o ciudad necesita su propia URL para SEO (como plantea la V2), esas secciones ya tienen el contenido listo para separarse.
+- Cada industria y cada ciudad tiene su propia página (V2). Se generan desde `content.py` con plantillas de `build.py`; para cambiar sus textos se edita `content.py`.
+  - Industrias: condo-cleaning-services, apartment-building-cleaning, office-cleaning-services, industrial-facility-cleaning, medical-office-cleaning, shopping-centre-cleaning (.html)
+  - Ciudades: commercial-cleaning-toronto, -mississauga, -oakville, -hamilton, -london-ontario (.html)
+  - industries.html y service-areas.html quedan como páginas hub que enlazan a cada una. Services sigue siendo una sola página con anclas, como indica la V2.
+- Los FAQ de Medical Offices y Shopping Centres usan respuestas generales del Excel, porque el documento no trae preguntas específicas para esas industrias.
 - El formulario de Contact no tiene backend: abre el correo del visitante con el mensaje armado para info@omegamaintenance.ca. Para envío real hace falta un servicio (Formspree, Netlify Forms o el hosting final).
 
 ## Arquitectura SEO (Excel "V2 Rev - Site Architecture", Drive 1cqHW4v_…)

@@ -1,0 +1,255 @@
+"""Content for the generated detail pages (one page per industry and per service area).
+
+Keywords follow the client's Excel "V2 Rev - Site Architecture".
+FAQ answers come from the Excel "Services & FAQ" sheet; nothing else is claimed.
+"""
+
+# Short service descriptions reused on detail pages: id -> (label, generic text)
+SERVICE_INFO = {
+    "janitorial": ("Janitorial &amp; Office Cleaning", "Daily, nightly and periodic cleaning programs, with a written duty schedule for every position."),
+    "superintendent": ("Superintendent Services", "On-site superintendents backed by area supervisors, with relief coverage for preferred clients."),
+    "maintenance": ("Building Maintenance", "Handyman work, painting and minor repairs by the team already on site."),
+    "carpet": ("Commercial Carpet Cleaning", "Scheduled extraction and spot treatment using IICRC-standard methods."),
+    "windows": ("Window Cleaning &amp; Power Washing", "Glass, entrances, walkways, garages and loading areas."),
+    "turnover": ("Turnover Cleaning", "Move-out cleaning so suites are ready for the next resident on schedule."),
+}
+
+FAQ_COMMON = [
+    ("How much training do your cleaners receive?", "All staff receive specific on-site training, including procedures for equipment, chemicals, dilution control and the damp mop method. All staff are WHMIS trained."),
+    ("Does your company have area supervisors checking on staff?", "Yes. Each area supervisor manages a portfolio of buildings and visits every site regularly."),
+    ("Do you provide cleaning reports?", "Yes. Area supervisors provide formal cleaning audit reports with photos and scores."),
+    ("Will there be a cleaning schedule for our building?", "Yes. Each position has a schedule outlining its duties, flexible to the needs of the building."),
+]
+
+INDUSTRY_PAGES = [
+    {
+        "id": "condominiums", "file": "condo-cleaning-services.html", "label": "Condominiums",
+        "kicker": "Multi-residential", "img": "assets/img/sector-residential.jpg", "alt": "Condominium tower",
+        "title": "Condo Cleaning Services in Toronto &amp; the GTA | Omega Superior Maintenance",
+        "description": "Condo cleaning services and condominium superintendent services for condominium corporations and property managers across Toronto, the GTA and Southern Ontario.",
+        "h1": "Condo cleaning services for condominium corporations",
+        "lead": "Cleaning and superintendent services for condominium buildings, built around the standards your board and residents expect, and checked by area supervisors who know the building.",
+        "intro_h": "Condominium cleaning, managed like your building is our own",
+        "intro_statement": "Lobbies, corridors, amenities and garbage rooms, cleaned to a written schedule and audited with photos and scores.",
+        "intro": [
+            "Property managers of condominium corporations need a cleaning partner that shows up, communicates and documents its work. Omega provides condo cleaning services and building superintendents for condominiums across Toronto and the GTA, with the supervision structure to manage large and complex buildings.",
+            "Each position has its own duty schedule, and our area supervisors visit every site and report back to the property manager. As active members of ACMO and CCI, we understand how condominium corporations work.",
+        ],
+        "services": {
+            "janitorial": "Common areas, lobbies, corridors, amenity rooms, garbage and recycling rooms.",
+            "superintendent": "Building superintendents for day-to-day operations and resident requests.",
+            "carpet": "Condo carpet cleaning programs for corridors and common areas.",
+            "windows": "Lobby glass, entrances, garages and walkways.",
+            "maintenance": "Condominium maintenance, painting and minor repairs.",
+        },
+        "faq": [
+            ("How much training do your cleaners receive?", "All staff receive specific on-site training, including procedures for equipment, chemicals, dilution control and the damp mop method."),
+            ("Do your staff have WHMIS training?", "Yes. All Omega staff are WHMIS trained."),
+            ("Can you provide relief superintendent services?", "Yes, for preferred clients. Availability depends on resourcing."),
+            ("Does your company have area supervisors? Will you be checking on your staff?", "Yes. Area supervisors have their own portfolio of buildings and visit each site."),
+            ("Will there be a cleaning schedule created for the building?", "Yes. Each position has a schedule outlining its duties, flexible to the needs of the building."),
+            ("What other services do you provide?", "Carpet cleaning, window cleaning and power washing, along with superintendent services and building maintenance."),
+            ("Do you provide cleaning reports for contractor accountability?", "Yes. All area supervisors provide formal cleaning audit reports, with photos and scores."),
+        ],
+    },
+    {
+        "id": "apartments", "file": "apartment-building-cleaning.html", "label": "Apartment Buildings",
+        "kicker": "Multi-residential", "img": "assets/img/sector-apartments.jpg", "alt": "Apartment building facade",
+        "title": "Apartment Building Cleaning Services in Toronto &amp; the GTA | Omega Superior Maintenance",
+        "description": "Apartment building cleaning services, building janitors, turnover cleaning and superintendents for rental buildings and REIT portfolios across Toronto, the GTA and Southern Ontario.",
+        "h1": "Apartment building cleaning services for rental portfolios",
+        "lead": "Qualified cleaners and building janitors for apartment buildings, with coverage for sick days and vacations, and turnover cleaning that gets suites ready on time.",
+        "intro_h": "Consistent cleaning across every building in your rental portfolio",
+        "intro_statement": "Qualified cleaners, replaced when they are sick or on vacation, so your buildings are never left uncovered.",
+        "intro": [
+            "REITs and property management companies with apartment portfolios need consistency from one building to the next. Omega provides apartment building cleaning, building janitors and superintendents across Toronto and the GTA, all working from written duty schedules and checked by area supervisors.",
+            "When a suite turns over, our turnover cleaning gets it ready for the next resident, coordinated with your leasing team.",
+        ],
+        "services": {
+            "janitorial": "Apartment building cleaning for common areas, laundry rooms and garbage rooms.",
+            "turnover": "Move-out and turnover cleaning for vacant suites.",
+            "superintendent": "Superintendents for daily building operations and resident service.",
+            "maintenance": "Suite repairs, painting and handyman work.",
+            "carpet": "Corridor and common-area carpet cleaning.",
+        },
+        "faq": [
+            ("Do you provide qualified cleaners and replace them when they are sick or on vacation?", "Yes. We replace them with qualified cleaners so the building is always covered."),
+            ("Does Omega provide turnover cleaning?", "Yes. We provide move-out and turnover cleaning for apartment suites."),
+            ("How much training do your cleaners receive?", "All staff receive specific on-site training, including procedures for equipment, chemicals, dilution control and the damp mop method."),
+            ("Do you provide cleaning reports?", "Yes. Area supervisors provide formal cleaning audit reports with photos and scores."),
+        ],
+    },
+    {
+        "id": "commercial", "file": "office-cleaning-services.html", "label": "Commercial &amp; Office Buildings",
+        "kicker": "Commercial", "img": "assets/img/sector-commercial.jpg", "alt": "Open-plan office floor",
+        "title": "Office Cleaning Services in Toronto &amp; the GTA | Commercial Office Cleaning | Omega",
+        "description": "Office cleaning services and commercial office cleaning for office towers and commercial buildings across Toronto, the GTA and Southern Ontario, with background-checked staff as required.",
+        "h1": "Office cleaning services for commercial buildings",
+        "lead": "Commercial office cleaning for office towers and commercial properties. After-hours programs, background-checked staff where required, and supervisors who report back.",
+        "intro_h": "A clean, ready workplace every morning",
+        "intro_statement": "After-hours office cleaning that keeps tenants satisfied and gives property managers documented results.",
+        "intro": [
+            "Office buildings are judged by tenants every morning. Omega's office cleaning programs run after hours, to a written duty schedule for each position, so suites, washrooms and common areas are ready when tenants arrive.",
+            "Staff can be background-checked as required by the building or client, and area supervisors audit every site with photos and scores.",
+        ],
+        "services": {
+            "janitorial": "Office suites, boardrooms, washrooms, kitchens and common areas.",
+            "carpet": "Commercial carpet cleaning for office floors and corridors.",
+            "windows": "Interior glass, entrances and lobby glazing.",
+            "maintenance": "Commercial handyman services and minor repairs.",
+        },
+        "faq": [
+            ("Do you run background checks on staff?", "Yes, as required by the building or client."),
+            ("Do your staff have WHMIS training?", "Yes. All Omega staff are WHMIS trained."),
+            ("Do you provide cleaning reports?", "Yes. Area supervisors provide formal cleaning audit reports with photos and scores."),
+            ("Will there be a cleaning schedule for our building?", "Yes. Each position has a schedule outlining its duties, flexible to the needs of the building."),
+        ],
+    },
+    {
+        "id": "industrial", "file": "industrial-facility-cleaning.html", "label": "Industrial Facilities &amp; Warehouses",
+        "kicker": "Industrial", "img": "assets/img/sector-industrial.jpg", "alt": "Warehouse interior with racking",
+        "title": "Industrial Facility Cleaning &amp; Warehouse Cleaning Services | Omega Superior Maintenance",
+        "description": "Industrial facility cleaning and warehouse cleaning services for plants, warehouses and distribution centres across Toronto, the GTA, Hamilton and Southern Ontario.",
+        "h1": "Industrial facility cleaning for plants and warehouses",
+        "lead": "Heavy-duty cleaning for production floors, warehouses and distribution centres, scheduled around your operations and shifts.",
+        "intro_h": "Cleaning that works around your operations",
+        "intro_statement": "Production floors, warehouses, lunchrooms and offices, cleaned without getting in the way of your shifts.",
+        "intro": [
+            "Industrial facilities need cleaning crews that understand safety, chemicals and schedules. Omega's staff are WHMIS trained and receive on-site training on equipment, chemicals and dilution control.",
+            "We plan cleaning around your shifts and production schedule, and area supervisors audit every site with photos and scores.",
+        ],
+        "services": {
+            "janitorial": "Industrial janitorial for production areas, lunchrooms, washrooms and offices.",
+            "windows": "Power washing for loading areas, entrances and walkways.",
+            "maintenance": "Building maintenance and minor repairs.",
+        },
+        "faq": [
+            ("Are your staff trained to work around chemicals and equipment?", "Yes. All staff receive on-site training on equipment, chemicals and dilution control, and are WHMIS trained."),
+            ("Do you provide cleaning reports?", "Yes. Area supervisors provide formal cleaning audit reports with photos and scores."),
+            ("Can cleaning be scheduled around our shifts?", "Yes. Each position has a duty schedule, flexible to the needs of the facility."),
+        ],
+    },
+    {
+        "id": "medical", "file": "medical-office-cleaning.html", "label": "Medical Offices",
+        "kicker": "Healthcare", "img": "assets/img/sector-medical.jpg", "alt": "Medical clinic reception",
+        "title": "Medical Office Cleaning Services in Toronto &amp; the GTA | Omega Superior Maintenance",
+        "description": "Medical office cleaning services for clinics and healthcare suites across Toronto and the GTA, with documented procedures, controlled chemical dilution and WHMIS-trained staff.",
+        "h1": "Medical office cleaning services for clinics",
+        "lead": "Cleaning for clinics and healthcare suites, with documented procedures, controlled chemical dilution and WHMIS-trained staff.",
+        "intro_h": "Clean, documented, and done the same way every time",
+        "intro_statement": "Medical offices need consistency. Every position works from a written schedule, and supervisors audit the results.",
+        "intro": [
+            "Patients notice a clean waiting room first. Omega's medical office cleaning follows documented procedures, with staff trained on chemicals and dilution control and certified in WHMIS.",
+            "Area supervisors visit each site and provide audit reports with photos and scores, so office managers always know where things stand.",
+        ],
+        "services": {
+            "janitorial": "Waiting rooms, exam rooms, washrooms and staff areas.",
+            "carpet": "Carpet cleaning for waiting rooms and corridors.",
+            "windows": "Entrance glass and interior partitions.",
+        },
+        "faq": FAQ_COMMON,
+    },
+    {
+        "id": "retail", "file": "shopping-centre-cleaning.html", "label": "Shopping Centres",
+        "kicker": "Retail", "img": "assets/img/sector-retail.jpg", "alt": "Shopping centre interior",
+        "title": "Shopping Centre &amp; Mall Cleaning Services | Omega Superior Maintenance",
+        "description": "Mall and shopping centre cleaning services for food courts, washrooms, entrances, glass and parking areas across Toronto, the GTA and Southern Ontario.",
+        "h1": "Shopping centre cleaning for high-traffic spaces",
+        "lead": "Cleaning for malls and shopping centres, from food courts and washrooms to entrances, glass and parking areas.",
+        "intro_h": "Spotless common areas, all day, every day",
+        "intro_statement": "High-traffic spaces need teams that keep up. Field teams work 24/7, 365 days a year.",
+        "intro": [
+            "Shoppers judge a centre by its washrooms, food court and entrances. Omega keeps high-traffic common areas clean with trained staff working from written duty schedules.",
+            "Window cleaning and power washing keep glass, entrances and walkways presentable, and area supervisors audit results with photos and scores.",
+        ],
+        "services": {
+            "janitorial": "Food courts, washrooms, corridors and common areas.",
+            "windows": "Entrance glass, storefront glazing and power washing.",
+            "carpet": "Carpet cleaning for common areas and offices.",
+        },
+        "faq": FAQ_COMMON,
+    },
+]
+
+AREA_PAGES = [
+    {
+        "id": "toronto", "file": "commercial-cleaning-toronto.html", "label": "Toronto &amp; GTA", "city": "Toronto",
+        "img": "assets/img/hero-towers.jpg", "alt": "Toronto office towers", "region": "Head office · North York", "distance": "Head office",
+        "title": "Commercial Cleaning Services in Toronto &amp; the GTA | Janitorial Services Toronto | Omega",
+        "description": "Commercial cleaning services and janitorial services in Toronto and the GTA for condominiums, apartment buildings, offices and industrial facilities. Head office in North York.",
+        "h1": "Commercial cleaning services in Toronto &amp; the GTA",
+        "lead": "Janitorial services across Toronto and the GTA, from downtown office towers to North York condominiums and suburban industrial parks, managed from our North York head office.",
+        "intro_h": "Our home market since 2014",
+        "intro_statement": "Toronto and the GTA are where Omega started, and where most of our portfolio is today.",
+        "intro": [
+            "From our head office at 3858 Chesswood Drive in North York, Omega delivers commercial cleaning services and janitorial services across Toronto and the GTA. Property managers, REITs and asset managers trust us with condominiums, apartment buildings, office buildings and industrial facilities.",
+            "Area supervisors cover the GTA with their own portfolios of buildings, and our field teams work 24/7, 365 days a year.",
+        ],
+        "industries": ["condominiums", "apartments", "commercial", "industrial", "medical", "retail"],
+        "nearby": ["mississauga", "oakville", "hamilton"],
+    },
+    {
+        "id": "mississauga", "file": "commercial-cleaning-mississauga.html", "label": "Mississauga", "city": "Mississauga",
+        "img": "assets/img/sector-commercial.jpg", "alt": "Modern office interior", "region": "Peel Region", "distance": "≈ 30 km from head office",
+        "title": "Commercial Cleaning Services in Mississauga | Office &amp; Janitorial Services | Omega",
+        "description": "Commercial cleaning services, office cleaning and janitorial services in Mississauga for office buildings, condominiums and industrial facilities.",
+        "h1": "Commercial cleaning services in Mississauga",
+        "lead": "Office cleaning and janitorial services in Mississauga for office parks, condominiums and industrial facilities, supported by the same supervisors who cover our GTA portfolio.",
+        "intro_h": "GTA standards, right next door",
+        "intro_statement": "Mississauga properties get the same written schedules, supervision and audit reports as our Toronto buildings.",
+        "intro": [
+            "Mississauga is home to office parks, condominiums and industrial facilities, and Omega provides commercial cleaning services for all of them. Our office cleaning and janitorial programs are built around each building and checked by area supervisors.",
+            "For property managers with buildings on both sides of the city line, Omega offers one vendor and one standard across the portfolio.",
+        ],
+        "industries": ["commercial", "condominiums", "apartments", "industrial"],
+        "nearby": ["toronto", "oakville", "hamilton"],
+    },
+    {
+        "id": "oakville", "file": "commercial-cleaning-oakville.html", "label": "Oakville", "city": "Oakville",
+        "img": "assets/img/sector-residential.jpg", "alt": "Condominium building", "region": "Halton Region", "distance": "≈ 45 km from head office",
+        "title": "Commercial Cleaning Services in Oakville | Omega Superior Maintenance",
+        "description": "Commercial cleaning services in Oakville for condominiums, office buildings and retail properties, with written duty schedules, area supervisors and audit reports.",
+        "h1": "Commercial cleaning services in Oakville",
+        "lead": "Commercial cleaning for Oakville condominiums, office buildings and retail properties, with the scheduling, reporting and supervision our GTA clients rely on.",
+        "intro_h": "Professionally managed cleaning for Halton properties",
+        "intro_statement": "One standard across your portfolio, from the GTA to Oakville.",
+        "intro": [
+            "Omega provides commercial cleaning services in Oakville for condominiums, office buildings and retail properties. Each building gets a written duty schedule for every position, flexible to its needs.",
+            "Area supervisors visit every site and provide audit reports with photos and scores, so property managers always know how their buildings are performing.",
+        ],
+        "industries": ["condominiums", "commercial", "retail", "apartments"],
+        "nearby": ["mississauga", "hamilton", "toronto"],
+    },
+    {
+        "id": "hamilton", "file": "commercial-cleaning-hamilton.html", "label": "Hamilton", "city": "Hamilton",
+        "img": "assets/img/sector-industrial.jpg", "alt": "Warehouse interior", "region": "Golden Horseshoe", "distance": "≈ 75 km from head office",
+        "title": "Commercial Cleaning Services in Hamilton | Janitorial &amp; Industrial Cleaning | Omega",
+        "description": "Commercial cleaning services, janitorial services and industrial cleaning services in Hamilton. An office cleaning contractor for property managers and industrial facilities.",
+        "h1": "Commercial cleaning services in Hamilton",
+        "lead": "Janitorial services in Hamilton, from office buildings to industrial cleaning for plants and warehouses. An experienced office cleaning contractor for Hamilton property managers.",
+        "intro_h": "Janitorial and industrial cleaning for Hamilton",
+        "intro_statement": "From office buildings to industrial plants, Hamilton properties get trained crews and documented results.",
+        "intro": [
+            "Hamilton's mix of office buildings, multi-residential properties and industrial facilities calls for a contractor that can handle all three. Omega provides janitorial services, office cleaning and industrial cleaning services across Hamilton.",
+            "Our staff are WHMIS trained, receive on-site training on equipment, chemicals and dilution control, and are checked by area supervisors who audit every site.",
+        ],
+        "industries": ["industrial", "commercial", "apartments", "condominiums"],
+        "nearby": ["oakville", "mississauga", "london"],
+    },
+    {
+        "id": "london", "file": "commercial-cleaning-london-ontario.html", "label": "London", "city": "London",
+        "img": "assets/img/sector-apartments.jpg", "alt": "Apartment building", "region": "Southwestern Ontario", "distance": "≈ 190 km from head office",
+        "title": "Commercial Cleaning Services in London, Ontario | Janitorial Services London | Omega",
+        "description": "Commercial cleaning and janitorial services in London, Ontario for multi-site portfolios extending into Southwestern Ontario.",
+        "h1": "Commercial cleaning services in London, Ontario",
+        "lead": "Janitorial services in London for multi-site portfolios that extend into Southwestern Ontario, delivered to the same standard and audited by the same process.",
+        "intro_h": "Regional reach for multi-site portfolios",
+        "intro_statement": "When your portfolio reaches London, your cleaning standard doesn't have to change.",
+        "intro": [
+            "Many of our clients manage buildings across Southern Ontario. Omega provides janitorial services in London so those portfolios can keep one vendor, one point of contact and one standard.",
+            "London buildings work from the same written duty schedules and get the same supervisor visits and audit reports as our GTA properties.",
+        ],
+        "industries": ["apartments", "condominiums", "commercial"],
+        "nearby": ["hamilton", "oakville", "toronto"],
+    },
+]
