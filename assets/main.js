@@ -1,0 +1,201 @@
+(() => {
+  const d = document;
+  const root = d.documentElement;
+  root.classList.add('js');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = (s, c = d) => c.querySelector(s);
+  const $$ = (s, c = d) => [...c.querySelectorAll(s)];
+
+  /* ---------- Header: transparent over hero, solid after scroll ---------- */
+  const hdr = d.getElementById('hdr');
+  const onScroll = () => hdr.classList.toggle('is-solid', window.scrollY > 40);
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  /* ---------- Mobile menu ---------- */
+  const burger = $('.hdr__burger', hdr);
+  const setMenu = (open) => {
+    hdr.classList.toggle('is-open', open);
+    burger.setAttribute('aria-expanded', open);
+    burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    d.body.style.overflow = open ? 'hidden' : '';
+  };
+  burger.addEventListener('click', () => setMenu(!hdr.classList.contains('is-open')));
+  $$('.mnav a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+  d.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+
+  /* ---------- Hero load sequence ---------- */
+  // split H1 into masked words (keeps <em>)
+  const h1 = $('.hero h1');
+  let wi = 0;
+  const split = (node) => {
+    [...node.childNodes].forEach(n => {
+      if (n.nodeType === 3) {
+        const frag = d.createDocumentFragment();
+        n.textContent.split(/(\s+)/).forEach(part => {
+          if (!part) return;
+          if (/^\s+$/.test(part)) { frag.append(' '); return; }
+          const w = d.createElement('span'); w.className = 'w';
+          const i = d.createElement('span'); i.textContent = part;
+          i.style.setProperty('--d', `${250 + wi++ * 70}ms`);
+          w.append(i); frag.append(w);
+        });
+        n.replaceWith(frag);
+      } else if (n.nodeType === 1) split(n);
+    });
+  };
+  h1.setAttribute('aria-label', h1.textContent);
+  split(h1);
+  $$('.w', h1).forEach(w => w.setAttribute('aria-hidden', 'true'));
+
+  const heroSeq = [
+    ...$$('.hero__spread span'),
+    $('.hero .eyebrow'),
+  ];
+  heroSeq.forEach((el, i) => { el.classList.add('ld'); el.style.setProperty('--d', `${100 + i * 90}ms`); });
+  const after = 250 + wi * 70 + 150;
+  [$('.hero__lead'), $('.hero__btns'), $('.hero__card')].forEach((el, i) => {
+    el.classList.add('ld'); el.style.setProperty('--d', `${after + i * 150}ms`);
+  });
+  $$('.hero__stats-in > div').forEach((el, i) => el.style.setProperty('--d', `${after + 300 + i * 110}ms`));
+
+  if (!reduce) $$('[data-count]').forEach(el => { el.textContent = el.dataset.from || 0; });
+  let started = false;
+  const go = () => {
+    if (started) return; started = true;
+    root.classList.add('is-loaded');
+    setTimeout(() => $$('.hero__stats [data-count]').forEach(count), after + 300);
+  };
+  // double rAF so the hidden state paints first; timeout fallback if rAF is throttled
+  const start = () => { requestAnimationFrame(() => requestAnimationFrame(go)); setTimeout(go, 300); };
+  // hero is a video with a poster: start the intro right away, don't wait for the video
+  const bg = $('.hero__bg');
+  start();
+  if (reduce && bg.pause) { bg.autoplay = false; bg.pause(); }
+
+  /* ---------- Scroll reveals (FormWise "Fade Up 1st / 2nd") ---------- */
+  const first = '.intro .eyebrow, .statement, .sec-head, .quals__lead > *, .careers__txt > *, .cta__txt > *, .cta__card, .trust p, .ftr__brand';
+  const groups = '.feats, .sec-cards, .quals__grid, .steps, .proof__in, .ftr__top';
+  const tag = (el, delay) => { if (!el.hasAttribute('data-fx')) el.setAttribute('data-fx', 'up'); el.style.setProperty('--d', `${delay}ms`); };
+
+  // headers: own element, small stagger between siblings
+  $$(first).forEach(el => {
+    const sibs = el.parentElement ? [...el.parentElement.children].filter(c => c.matches(first)) : [el];
+    tag(el, Math.max(0, sibs.indexOf(el)) * 60);
+  });
+  // grids: children enter 300ms after, staggered 120ms
+  $$(groups).forEach(g => [...g.children].forEach((c, i) => {
+    if (c.matches(first)) return;
+    tag(c, 120 + i * 80);
+  }));
+  // services block + marquee as single "2nd" items
+  ['.svc', '.marquee'].forEach(s => { const el = $(s); if (el) tag(el, 300); });
+  // image curtains
+  $$('.offer__panel, .careers__img').forEach((el, i) => {
+    el.setAttribute('data-fx', 'clip');
+    el.style.setProperty('--d', `${(i % 2) * 150}ms`);
+  });
+
+  const fx = $$('[data-fx]');
+  if ('IntersectionObserver' in window && !reduce) {
+    const io = new IntersectionObserver(entries => entries.forEach(en => {
+      if (!en.isIntersecting) return;
+      en.target.classList.add('in');
+      if (en.target.dataset.fx === 'clip') {
+        const dl = parseInt(en.target.style.getPropertyValue('--d')) || 0;
+        setTimeout(() => en.target.classList.add('done'), 1900 + dl);
+      }
+      $$('[data-count]', en.target).forEach(count);
+      io.unobserve(en.target);
+    }), { rootMargin: '0px 0px 6% 0px' }); // fire slightly before entering the viewport
+    fx.forEach(el => io.observe(el));
+  } else {
+    fx.forEach(el => el.classList.add('in', 'done'));
+    $$('[data-count]').forEach(count);
+  }
+
+  /* ---------- Count-up numbers ---------- */
+  function count(el) {
+    if (el.dataset.done) return; el.dataset.done = 1;
+    const to = +el.dataset.count, from = +(el.dataset.from || 0);
+    if (reduce) { el.textContent = to; return; }
+    const dur = 1600, t0 = performance.now();
+    const ease = t => 1 - Math.pow(1 - t, 4);
+    const tick = now => {
+      const p = Math.min(1, (now - t0) / dur);
+      el.textContent = Math.round(from + (to - from) * ease(p));
+      if (p < 1) requestAnimationFrame(tick);
+    };
+    el.textContent = from;
+    requestAnimationFrame(tick);
+  }
+
+  /* ---------- Services tabs (click; FormWise fade 300ms) ---------- */
+  const list = $('.svc__list');
+  const tabs = $$('[role=tab]', list);
+  const select = (name, focus) => {
+    tabs.forEach(t => {
+      const on = t.dataset.tab === name;
+      t.setAttribute('aria-selected', on);
+      t.tabIndex = on ? 0 : -1;
+      d.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+      if (on && focus) t.focus();
+      if (on && list.scrollWidth > list.clientWidth) list.scrollTo({ left: t.offsetLeft - 16, behavior: 'smooth' });
+    });
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => select(t.dataset.tab));
+    t.addEventListener('keydown', e => {
+      const k = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+      if (!k) return;
+      e.preventDefault();
+      select(tabs[(i + k + tabs.length) % tabs.length].dataset.tab, true);
+    });
+  });
+  $$('.offer__panel[data-tab]').forEach(p => p.addEventListener('click', () => select(p.dataset.tab)));
+
+  /* ---------- Offer videos: play only while visible; poster only for reduced motion ---------- */
+  const vids = $$('.offer__vid');
+  if (reduce) vids.forEach(v => { v.autoplay = false; v.pause(); });
+  else if ('IntersectionObserver' in window) {
+    const vio = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) e.target.play().catch(() => {}); else e.target.pause();
+    }), { threshold: .1 });
+    vids.forEach(v => vio.observe(v));
+  }
+
+  /* ---------- Logos marquee: duplicate group for seamless loop ---------- */
+  const mq = $('.marquee');
+  if (mq) {
+    const g = $('.marquee__group', mq);
+    const clone = g.cloneNode(true); clone.setAttribute('aria-hidden', 'true');
+    mq.append(clone);
+  }
+
+  /* ---------- Testimonial slider (fade, autoplay w/ progress, pause on hover) ---------- */
+  const box = $('.proof__quote');
+  if (box) {
+    const slides = $$('.proof__slide', box);
+    const bars = $$('.proof__prog i', box);
+    const T = 6500;
+    let cur = 0, timer = null, left = T, t0 = 0;
+    const show = (n) => {
+      cur = (n + slides.length) % slides.length;
+      slides.forEach((s, i) => { s.classList.toggle('is-on', i === cur); s.setAttribute('aria-hidden', i !== cur); });
+      bars.forEach((b, i) => {
+        b.classList.remove('run', 'done'); void b.offsetWidth;
+        if (i < cur) b.classList.add('done');
+        if (i === cur && !reduce) { b.style.setProperty('--t', `${T}ms`); b.classList.add('run'); }
+      });
+      left = T; play();
+    };
+    const play = () => { if (reduce) return; clearTimeout(timer); t0 = Date.now(); timer = setTimeout(() => show(cur + 1), left); };
+    const pause = () => { clearTimeout(timer); left -= Date.now() - t0; };
+    $$('.proof__btn', box).forEach(b => b.addEventListener('click', () => show(cur + +b.dataset.dir)));
+    box.addEventListener('mouseenter', pause);
+    box.addEventListener('mouseleave', play);
+    // start when visible
+    const sio = new IntersectionObserver(([en]) => { if (en.isIntersecting) { show(0); sio.disconnect(); } }, { threshold: .4 });
+    sio.observe(box);
+  }
+})();

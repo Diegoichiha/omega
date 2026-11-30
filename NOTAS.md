@@ -1,0 +1,30 @@
+# Omega Superior Maintenance — Propuesta Home
+
+Preview local: `omega-home` en `.claude/launch.json` → http://localhost:5250
+
+## Base
+- Estructura tomada de FormWise (Webflow): hero full-bleed con frase repartida, intro + 4 features, split de 2 paneles, tabs de servicios (lista / imagen / texto), sección oscura de "proyectos" → aquí **Sectores**, proceso en 3 pasos, cifras, CTA con tarjeta de contacto, footer oscuro.
+- Marca (muestreada del logo 2026): navy #04223F, slate #4D5563, mist #B9C6DC, teal #00A4A9, naranja #F15A29 → óxido #8E3A26. Las 3 barras inclinadas del logo son el recurso gráfico (eyebrows, tabs, ruta de carrera, footer).
+- Tipografía: Funnel Display + Funnel Sans (misma familia de la plantilla).
+- Copy en inglés (cliente en Ontario), basado en el cuestionario. CTA principal = **View Qualifications**; secundario = email para cotizar.
+- Pedido del cliente: sin videos ni imágenes en movimiento, sin carruseles automáticos → solo un fade suave al entrar y tabs por clic. Cada sección enlaza a su página interna.
+
+## Pendientes / por validar con el cliente
+- **Año de fundación**: el cuestionario dice 2014, el sitio actual dice "Since 1998". Se usó 2014.
+- **Testimonios**: los 3 del slider (Mike L. de RCM, Frank de FMS y Alice de Remco) salen del sitio actual, resumidos. Confirmar el permiso.
+
+## Animaciones (replican el IX2 de FormWise)
+- Fade Up "1st/2nd": sube 1.5rem en 1s con curva inOutQuart. Los títulos entran primero y los grids 300ms después, con 120ms de escalonado entre elementos.
+- Hero: palabras del H1 con máscara, la línea de la frase repartida se dibuja, la foto hace un zoom-out lento una sola vez y los contadores suben.
+- Paneles Janitorial y Superintendent (igual que home1_offer de FormWise): **video de fondo** en loop, la columna en hover crece de `width:100%` a `150%` y la otra se comprime, el overlay se oscurece y se despliegan la lista y "Learn More". En móvil se apilan y el detalle se ve siempre. Los videos solo se reproducen cuando están en pantalla.
+- Videos de Pexels (licencia libre), 720p sin audio: `assets/video/janitorial.mp4` (Pexels 5983927, 2.8MB) y `superintendent.mp4` (Pexels 18780266, 0.9MB). Son placeholders: lo ideal es grabar clips reales de los equipos de Omega.
+- Hero con video: `assets/video/hero.mp4` (Pexels 18681561, giro lento entre torres, 16s, 1440px, 2.9MB) con poster. Alternativa local: Pexels 12361215 (CN Tower + torre de condos), pero solo dura 5s.
+- Hover de columnas: ancho en 1.3s con ease-out suave. Las entradas al hacer scroll ahora duran 0.7–0.8s con curva rápida al inicio, escalonado de 80ms, y arrancan antes de entrar en pantalla.
+- Contenedor igual al referente: 1428px de contenido + 24px de margen por lado (`--wrap:1476px`).
+- Tabs: el fondo se desliza, la imagen entra con wipe y el texto entra escalonado. Zoom 1.05 en hover.
+- Logos: marquee de 28s que se pausa en hover. Testimonios: fade automático cada 6.5s con barra de progreso, flechas y pausa en hover.
+- Todo se desactiva con prefers-reduced-motion.
+- **Logos de clientes**: hay placeholders punteados ("Client logo"); falta aprobación.
+- **Credenciales**: ACMO, CCI, IICRC confirmadas. Seguros, WSIB, COR y similares no se mencionaron, así que no aparecen.
+- **Fotos**: de Unsplash, como placeholder (el cliente no tiene fotos propias). Reemplazarlas por fotos reales de sus equipos y edificios.
+- Servicio de "Disinfection" y "Floor Care" salen del sitio actual; confirmar que siguen vigentes.
