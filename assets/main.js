@@ -108,7 +108,7 @@
     if (c.matches(first)) return;
     tag(c, 120 + i * 80);
   }));
-  ['.svc', '.marquee'].forEach(s => { const el = $(s); if (el) tag(el, 300); });
+  ['.svc', '.marquees'].forEach(s => { const el = $(s); if (el) tag(el, 300); });
   $$('.offer__panel, .careers__img, [data-clip]').forEach((el, i) => {
     el.setAttribute('data-fx', 'clip');
     el.style.setProperty('--d', `${(i % 2) * 150}ms`);
@@ -187,12 +187,12 @@
   }
 
   /* ---------- Logos marquee: duplicate group for seamless loop ---------- */
-  const mq = $('.marquee');
-  if (mq) {
+  $$('.marquee').forEach(mq => {
     const g = $('.marquee__group', mq);
     const clone = g.cloneNode(true); clone.setAttribute('aria-hidden', 'true');
+    clone.querySelectorAll('img').forEach(i => { i.alt = ''; });
     mq.append(clone);
-  }
+  });
 
   /* ---------- Testimonial slider: ONE clock drives the progress bar and the slide change ---------- */
   const box = $('.proof__quote');

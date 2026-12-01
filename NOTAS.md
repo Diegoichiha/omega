@@ -71,7 +71,13 @@ Preview local: `omega-home` en `.claude/launch.json` → http://localhost:5250
 - Tabs: el fondo se desliza, la imagen entra con wipe y el texto entra escalonado. Zoom 1.05 en hover.
 - Logos: marquee de 28s que se pausa en hover. Testimonios: fade automático cada 6.5s con barra de progreso, flechas y pausa en hover.
 - Todo se desactiva con prefers-reduced-motion.
-- **Logos de clientes**: hay placeholders punteados ("Client logo"); falta aprobación.
+- **Logos de clientes y asociaciones** (lista enviada por el cliente, 2026-12-01): están en `assets/logos/`. La lista vive en `build.py` (CLIENT_GROUPS y ASSOCIATIONS) y se inserta en las páginas con los marcadores `<!--@clients-marquee-->`, `<!--@associations-->` y `<!--@clients-wall-->`.
+  - Home: marquee de clientes en 2 filas (sección oscura de Industries) y la franja "Member & certified by" (ACMO · CCI · IICRC) en Qualifications.
+  - About: muro de clientes por categoría (Condominium & residential 13 · Commercial 5 · Developers 3) más las asociaciones.
+  - Los logos se bajaron de la web oficial de cada empresa (BGO y Simon de Wikimedia Commons) y se muestran en monocromo con CSS. Lo ideal es pedirle al cliente los archivos oficiales.
+  - **Imperra**: no se encontró la empresa, así que no aparece. Confirmar el nombre exacto con el cliente.
+  - "Crown": se usó Crown Realty Partners (comercial, Toronto). Existe también Crown Communities (desarrolladora residencial), que encaja con la categoría "Developers": **confirmar cuál es**.
+  - DEL = Del Property Management (Tridel), ICC = ICC Property Management, MenRes = Menres Property Management, Maple Ridge = MRCM.
 - **Credenciales**: ACMO, CCI, IICRC confirmadas. Seguros, WSIB, COR y similares no se mencionaron, así que no aparecen.
 - **Fotos**: de Unsplash, como placeholder (el cliente no tiene fotos propias). Reemplazarlas por fotos reales de sus equipos y edificios.
 - Servicio de "Disinfection" y "Floor Care" salen del sitio actual; confirmar que siguen vigentes.

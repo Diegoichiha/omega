@@ -548,6 +548,76 @@ def blog_post(p):
             "nav": "blog", "body": "inner post-page"}, body
 
 
+# ---------------------------------------------------------------------------
+# Clients & associations (logos in assets/logos, list supplied by the client)
+# ---------------------------------------------------------------------------
+CLIENT_GROUPS = [
+    ("Condominium &amp; residential", [
+        ("icc.svg", "ICC Property Management"), ("del.svg", "Del Property Management"),
+        ("fsr.svg", "FirstService Residential"), ("melbourne.png", "Melbourne Property Management"),
+        ("menres.svg", "Menres Property Management"), ("wilson-blanchard.png", "Wilson Blanchard"),
+        ("maple-ridge.png", "Maple Ridge Community Management"), ("associa.svg", "Associa"),
+        ("morguard.png", "Morguard"), ("minto.svg", "Minto"), ("bgo.svg", "BGO"),
+        ("gulf-pacific.png", "Gulf Pacific"), ("menkes.svg", "Menkes")]),
+    ("Commercial", [
+        ("oxford.svg", "Oxford Properties"), ("avison-young.svg", "Avison Young"), ("mlse.svg", "MLSE"),
+        ("simon.svg", "Simon Property Group"), ("leyad.svg", "Leyad")]),
+    ("Developers", [
+        ("altree.svg", "Altree Developments"), ("crown.svg", "Crown"), ("greenpark.svg", "Greenpark Group")]),
+]
+ASSOCIATIONS = [
+    ("acmo.png", "ACMO — Association of Condominium Managers of Ontario", "https://acmo.org/"),
+    ("cci.svg", "CCI Toronto — Canadian Condominium Institute", "https://ccitoronto.ca/"),
+    ("iicrc.png", "IICRC — Institute of Inspection, Cleaning and Restoration Certification", "https://iicrc.org/"),
+]
+
+
+SQUARE_LOGOS = {"wilson-blanchard.png", "gulf-pacific.png", "altree.svg"}
+
+
+def logo(f, name):
+    sq = ' class="is-sq"' if f in SQUARE_LOGOS else ""
+    return f'<img src="assets/logos/{f}" alt="{name}"{sq} loading="lazy">'
+
+
+def clients_marquee():
+    """Two logo rows drifting in opposite directions (home, dark section)."""
+    allc = [c for _, cs in CLIENT_GROUPS for c in cs]
+    half = (len(allc) + 1) // 2
+    rows = [allc[:half], allc[half:]]
+    out = ""
+    for i, row in enumerate(rows):
+        items = "".join(f"<li>{logo(f, n)}</li>" for f, n in row)
+        out += f'<div class="marquee{" marquee--rev" if i else ""}"><ul class="marquee__group">{items}</ul></div>'
+    return f'<div class="marquees" aria-label="Selected clients">{out}</div>'
+
+
+def associations():
+    items = "".join(
+        f'<a href="{u}" target="_blank" rel="noopener" title="{n}">{logo(f, n)}</a>' for f, n, u in ASSOCIATIONS)
+    return f'<div class="assoc"><p>Member &amp; certified by</p><div class="assoc__logos">{items}</div></div>'
+
+
+def clients_wall():
+    groups = "".join(
+        f'<div class="cwall__group" data-up><p class="cwall__k">{g}<span>{len(cs):02d}</span></p>'
+        f'<ul class="cwall__grid">{"".join(f"<li>{logo(f, n)}</li>" for f, n in cs)}</ul></div>'
+        for g, cs in CLIENT_GROUPS)
+    return f"""<section class="cwall" id="clients">
+  <div class="wrap">
+    <div class="cwall__head" data-up>
+      <p class="eyebrow">Our clients</p>
+      <h2>Trusted by Ontario's leading property managers, owners and developers</h2>
+    </div>
+    {groups}
+    {associations()}
+  </div>
+</section>"""
+
+
+INCLUDES = {"clients-marquee": clients_marquee, "associations": associations, "clients-wall": clients_wall}
+
+
 def main():
     built = []
     for p in INDUSTRY_PAGES:
@@ -572,7 +642,8 @@ def main():
             raise SystemExit(f"{src.name}: missing JSON front matter")
         meta = json.loads(m.group(1))
         out = ROOT / src.name
-        out.write_text(page(meta, raw[m.end():]), encoding="utf-8", newline="\n")
+        body = re.sub(r"<!--@([a-z-]+)-->", lambda t: INCLUDES[t.group(1)](), raw[m.end():])
+        out.write_text(page(meta, body), encoding="utf-8", newline="\n")
         built.append(src.name)
     print("built:", ", ".join(built))
 
