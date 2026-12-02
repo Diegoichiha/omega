@@ -81,3 +81,10 @@ Preview local: `omega-home` en `.claude/launch.json` → http://localhost:5250
 - **Credenciales**: ACMO, CCI, IICRC confirmadas. Seguros, WSIB, COR y similares no se mencionaron, así que no aparecen.
 - **Fotos**: de Unsplash, como placeholder (el cliente no tiene fotos propias). Reemplazarlas por fotos reales de sus equipos y edificios.
 - Servicio de "Disinfection" y "Floor Care" salen del sitio actual; confirmar que siguen vigentes.
+
+## Ajustes pedidos por el cliente (2026-12-02)
+- Se quitó la caja "RFP-ready vendor" del hero.
+- Menú sin "Contact" (queda en el footer); el botón naranja del header y el menú móvil ahora dicen "Request a Quote" → contact.html. En el hero se mantiene "View Qualifications" como botón principal (cuestionario).
+- Cifras del hero en móvil: la regla `.hero__stats span` achicaba los números animados; ahora solo aplica a las etiquetas.
+- Qualifications (home) y credenciales (About) sin lenguaje RFP; el ancla #qualifications se conserva. La página Contact todavía menciona RFPs (no se pidió cambiarla).
+- El cliente revisa una copia en https://markethink.ai/omega/ (Netlify, importada aparte): no se actualiza sola con el push, hay que volver a importarla.

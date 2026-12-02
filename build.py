@@ -93,7 +93,6 @@ def header(current):
         dd("areas", "Service Areas", "service-areas.html", AREA_LINKS, current, 1, "All service areas"),
         top("about", "About", "about.html"),
         top("blog", "Blog", "blog.html"),
-        top("contact", "Contact", "contact.html"),
     ])
     mnav = "".join([
         mgroup("Services", "services.html", SVC_LINKS),
@@ -101,7 +100,6 @@ def header(current):
         mgroup("Service Areas", "service-areas.html", AREA_LINKS),
         '<div class="mnav__group"><div class="mnav__row"><a href="about.html">About</a></div></div>',
         '<div class="mnav__group"><div class="mnav__row"><a href="blog.html">Blog</a></div></div>',
-        '<div class="mnav__group"><div class="mnav__row"><a href="contact.html">Contact</a></div></div>',
     ])
     return f"""<a class="skip" href="#main">Skip to content</a>
 
@@ -114,13 +112,13 @@ def header(current):
     <nav class="hdr__nav" aria-label="Main">{nav}</nav>
     <div class="hdr__cta">
       <a href="tel:{TEL}" class="hdr__tel">{PHONE}</a>
-      <a href="index.html#qualifications" class="btn btn--accent btn--sm">View Qualifications</a>
+      <a href="contact.html" class="btn btn--accent btn--sm">Request a Quote</a>
       <button class="hdr__burger" aria-label="Open menu" aria-expanded="false" aria-controls="mnav"><span></span><span></span></button>
     </div>
   </div>
   <nav class="mnav" id="mnav" aria-label="Mobile">
     {mnav}
-    <a href="index.html#qualifications" class="mnav__tel">View Qualifications →</a>
+    <a href="contact.html" class="mnav__tel">Request a Quote →</a>
     <a href="tel:{TEL}" class="mnav__tel">{PHONE}</a>
   </nav>
 </header>
